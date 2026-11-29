@@ -358,5 +358,25 @@
    "ROU",
    "HRV"
   ]
+ },
+ "2026-12-06": {
+  "qs": [
+   "x-oecd",
+   "kont-Europa+gdppc>30000",
+   "kont-Europa+net>90",
+   "x-g20",
+   "sub-Southern Europe+age>40",
+   "sub-Southern Europe+top-tour",
+   "sub-Southern Europe+grenze-AUT"
+  ],
+  "path": [
+   "AUS",
+   "BEL",
+   "BLR",
+   "ARG",
+   "AND",
+   "ESP",
+   "ITA"
+  ]
  }
 }
