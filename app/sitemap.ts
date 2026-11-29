@@ -4,6 +4,7 @@ import { GAMES, QUIZ_TYPES, quizRegionParams } from "@/lib/games";
 import { LAND, METRICS, CONT_KEY } from "@/lib/laender";
 import { CONTINENTS } from "@/lib/data/countries";
 import { allQA } from "@/lib/qa";
+import { ROCKET_FOOTBALL_ENABLED } from "@/lib/turboball/flag";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -18,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/fernweh",
     "/fernweh/endlos",
     "/andere-spiele",
-    "/rocket-football",
+    ...(ROCKET_FOOTBALL_ENABLED ? ["/rocket-football"] : []),
     "/cart-race",
     "/koscher",
     "/halal",

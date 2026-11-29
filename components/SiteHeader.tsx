@@ -13,6 +13,7 @@ import { MoreArt } from "./MoreArt";
 import { TILES } from "./MoreBoard";
 import { Logo } from "./Logo";
 import { SOUTHBEACH_ENABLED } from "@/lib/southbeach/flag";
+import { ROCKET_FOOTBALL_ENABLED } from "@/lib/turboball/flag";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -173,7 +174,7 @@ function Menu({ onClose, path }: { onClose: () => void; path: string }) {
               <MoreArt game="spiele" className="h-9 w-11 shrink-0 object-contain" />
               <span className="flex min-w-0 flex-col">
                 <span className="font-display text-[15px] font-semibold leading-tight">{t("Andere Spiele", "Other games")}</span>
-                <span className="truncate text-[11px] font-bold leading-tight text-white/80">Cart Race · Rocket Football</span>
+                <span className="truncate text-[11px] font-bold leading-tight text-white/80">{ROCKET_FOOTBALL_ENABLED ? "Cart Race · Rocket Football" : "Cart Race"}</span>
               </span>
             </Link>
           </div>

@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import type { Lang } from "@/lib/i18n";
 import { tr } from "@/lib/tr";
+import { ROCKET_FOOTBALL_ENABLED } from "@/lib/turboball/flag";
 
 export const meta = (lang: Lang): Metadata => {
   const t = tr(lang);
   return {
-    title: t("Andere Spiele – Auto-Fußball und Kart-Rennen online", "Other games – car soccer and kart racing online"),
-    description: t("Cart Race (Kart-Rennen mit Items) und Rocket Football (Auto-Fußball): 3D-Spiele im Browser, gegen Bots oder online mit Freunden.", "Cart Race (kart racing with items) and Rocket Football (car soccer): 3D games in your browser, against bots or online with friends."),
+    title: ROCKET_FOOTBALL_ENABLED ? t("Andere Spiele – Auto-Fußball und Kart-Rennen online", "Other games – car soccer and kart racing online") : t("Andere Spiele – Kart-Rennen online", "Other games – kart racing online"),
+    description: ROCKET_FOOTBALL_ENABLED
+      ? t("Cart Race (Kart-Rennen mit Items) und Rocket Football (Auto-Fußball): 3D-Spiele im Browser, gegen Bots oder online mit Freunden.", "Cart Race (kart racing with items) and Rocket Football (car soccer): 3D games in your browser, against bots or online with friends.")
+      : t("Cart Race: Kart-Rennen mit Items als 3D-Spiel im Browser, gegen Bots oder online mit Freunden.", "Cart Race: kart racing with items as a 3D game in your browser, against bots or online with friends."),
   };
 };
 
-const GAMES = [
+const ALL_GAMES = [
   {
     href: "/cart-race",
     title: "Cart Race",
@@ -50,13 +53,16 @@ const GAMES = [
   },
 ];
 
+// Rocket Football is paused: its card is hidden until the flag is switched back on
+const GAMES = ALL_GAMES.filter((g) => g.href !== "/rocket-football" || ROCKET_FOOTBALL_ENABLED);
+
 export default function Page({ lang }: { lang: Lang }) {
   const t = tr(lang);
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:pt-12">
       <h1 className="text-3xl font-semibold sm:text-4xl">{t("Andere Spiele", "Other games")}</h1>
       <p className="mt-2 text-muted">{t("3D-Spiele zum Länger-Spielen – gegen Bots oder online mit Freunden.", "3D games for longer sessions – against bots or online with friends.")}</p>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      <div className={`mt-8 grid gap-5 ${GAMES.length > 1 ? "sm:grid-cols-2" : "max-w-md"}`}>
         {GAMES.map((g) => (
           <Link key={g.href} href={g.href} className="chunk group flex flex-col overflow-hidden text-white" style={{ background: g.bg, ["--edge" as string]: g.edge }}>
             <div className="relative h-44 px-6 pt-5 transition-transform group-hover:scale-[1.03]">{g.art}</div>
