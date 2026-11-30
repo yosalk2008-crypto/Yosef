@@ -69,8 +69,14 @@ export function playerId(): string {
 
 export function getName(): string | null {
   const n = store<string | null>("geografik:name", null);
-  // a name saved before the block (30.11.) that is now refused: ask for a new one
-  return n && isHatefulName(n) ? null : n;
+  // A name saved before the block (30.11.) that is now refused gets the replacement the owner chose:
+  // the "Osama bin Laden" player plays on as "manuellsen nrw", everyone else as "Hamudi California".
+  if (n && isHatefulName(n)) {
+    const fixed = /binladen/.test(n.toLowerCase().replace(/[^a-z]/g, "")) ? "manuellsen nrw" : "Hamudi California";
+    put("geografik:name", fixed);
+    return fixed;
+  }
+  return n;
 }
 
 export const NAME_RE = /^[\p{L}\p{N} ._-]{2,20}$/u;
