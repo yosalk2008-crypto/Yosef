@@ -68,7 +68,9 @@ export function playerId(): string {
 }
 
 export function getName(): string | null {
-  return store<string | null>("geografik:name", null);
+  const n = store<string | null>("geografik:name", null);
+  // a name saved before the block (30.11.) that is now refused: ask for a new one
+  return n && isHatefulName(n) ? null : n;
 }
 
 export const NAME_RE = /^[\p{L}\p{N} ._-]{2,20}$/u;
