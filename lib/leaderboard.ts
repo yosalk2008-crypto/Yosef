@@ -19,6 +19,8 @@ export const LB_GAMES: { key: GameKey; title: string }[] = [
   { key: "grenzgang", title: "Grenzgang" },
   { key: "spurensuche", title: "Spurensuche" },
   { key: "tiefgang", title: "Tiefgang" },
+  { key: "gipfelsturm", title: "Gipfelsturm" },
+  { key: "fernweh", title: "Fernweh" },
 ];
 
 /** Every game's result as 0–100 points, so games can be added up fairly. */
@@ -38,7 +40,7 @@ export function pointsFor(game: GameKey, r: DailyResult): number {
     case "grenzgang":
       return r.won ? clamp(50 + (r.score / r.max) * 50) : 0;
     default:
-      return r.max > 0 ? clamp((r.score / r.max) * 100) : 0; // Maßstab, Farbecht, Tiefgang
+      return r.max > 0 ? clamp((r.score / r.max) * 100) : 0; // Maßstab, Farbecht, Tiefgang, Gipfelsturm (n/7), Fernweh (km/500)
   }
 }
 

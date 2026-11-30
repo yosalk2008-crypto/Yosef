@@ -11,6 +11,12 @@ import { gTitle } from "@/lib/games";
 
 type Scope = "heute" | "gesamt";
 
+const EXTRA: Record<string, { de: string; en: string; icon: string; bg: string }> = {
+  tiefgang: { de: "Tiefgang", en: "Deep Dive", icon: "🌊", bg: "#16528f" },
+  gipfelsturm: { de: "Gipfelsturm", en: "Summit Rush", icon: "🏔️", bg: "#6a3fa0" },
+  fernweh: { de: "Fernweh", en: "Wanderlust", icon: "🧭", bg: "#1f7a7a" },
+};
+
 export function Leaderboard() {
   const sp = useSearchParams();
   const lang = useLang();
@@ -62,9 +68,11 @@ export function Leaderboard() {
                 <GameArt game={g.key} className="h-5 w-7" />
               </span>
             ) : (
-              <span className="grid h-7 w-8 place-items-center rounded-lg bg-[#16528f] text-xs text-white">🌊</span>
+              <span className="grid h-7 w-8 place-items-center rounded-lg text-xs text-white" style={{ background: EXTRA[g.key]?.bg ?? "#16528f" }}>
+                {EXTRA[g.key]?.icon ?? "🌊"}
+              </span>
             )}
-            {GAME_BY_KEY[g.key] ? gTitle(GAME_BY_KEY[g.key], lang) : t("Tiefgang", "Deep Dive")}
+            {GAME_BY_KEY[g.key] ? gTitle(GAME_BY_KEY[g.key], lang) : t(EXTRA[g.key]?.de ?? "Tiefgang", EXTRA[g.key]?.en ?? "Deep Dive")}
           </button>
         ))}
       </div>

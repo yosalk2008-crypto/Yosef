@@ -695,3 +695,8 @@ h3,
 .menu-slide { animation: menu-slide 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .menu-fade { animation: menu-fade 0.22s ease-out; }
 @media (prefers-reduced-motion: reduce) { .menu-slide, .menu-fade { animation: none; } }
+
+/* quiz: bar that runs out before the next question after a wrong answer */
+@keyframes quiz-wait { from { width: 0; } to { width: 100%; } }
+.quiz-wait { animation: quiz-wait linear forwards; }
+@media (prefers-reduced-motion: reduce) { .quiz-wait { animation: none; width: 100%; } }

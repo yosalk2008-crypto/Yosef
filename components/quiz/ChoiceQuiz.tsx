@@ -16,6 +16,9 @@ type Q = { e: Entity; options: Entity[] };
 
 const TITLES: Record<string, [string, string]> = { flaggen: ["Flaggen-Quiz", "Flag quiz"], hauptstaedte: ["Hauptstädte-Quiz", "Capitals quiz"], umrisse: ["Umrisse-Quiz", "Outline quiz"] };
 
+/** How long a wrong answer stays on screen before the next question. */
+const WRONG_MS = 2200;
+
 export function ChoiceQuiz({ typ }: { typ: QuizType }) {
   const tt = useT();
   const params = useQuizParams();
@@ -78,7 +81,11 @@ export function ChoiceQuiz({ typ }: { typ: QuizType }) {
     if (ok) {
       setScore((s) => s + 1);
       timer.current = setTimeout(next, 750);
-    } else setMissed((m) => [...m, { name: typ === "hauptstaedte" ? q.e.name : q.e.name, answer: typ === "hauptstaedte" ? q.e.capital! : undefined }]);
+    } else {
+      setMissed((m) => [...m, { name: typ === "hauptstaedte" ? q.e.name : q.e.name, answer: typ === "hauptstaedte" ? q.e.capital! : undefined }]);
+      // wrong: show the right answer briefly, then go on by itself (the button skips the wait)
+      timer.current = setTimeout(next, WRONG_MS);
+    }
   };
 
   const choose = (id: string) => {
@@ -170,6 +177,11 @@ export function ChoiceQuiz({ typ }: { typ: QuizType }) {
               <button type="button" onClick={next} className="btn-primary" autoFocus>
                 {tt("Weiter", "Next")}
               </button>
+            </div>
+          )}
+          {answered && !(picked === q.e.id || typed?.ok) && (
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
+              <div key={i} className="quiz-wait h-full rounded-full bg-ink/60" style={{ animationDuration: `${WRONG_MS}ms` }} />
             </div>
           )}
         </div>
