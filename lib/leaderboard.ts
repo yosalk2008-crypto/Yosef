@@ -1,5 +1,6 @@
 "use client";
 
+import { isHatefulName } from "@/lib/data/hassnamen";
 import { allResults, utcDate, type DailyResult, type GameKey } from "./daily";
 
 // Public Supabase project (publishable key is meant to be used in the browser; access is limited by RLS).
