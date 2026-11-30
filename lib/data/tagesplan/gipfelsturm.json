@@ -378,5 +378,25 @@
    "ESP",
    "ITA"
   ]
+ },
+ "2026-12-07": {
+  "qs": [
+   "x-commonwealth",
+   "x-tour-de-france-sieger",
+   "kont-Europa+urban>80",
+   "x-commonwealth-realm",
+   "kont-Ozeanien+coast>3000",
+   "kont-Ozeanien+net>90",
+   "kont-Ozeanien+area>3000000"
+  ],
+  "path": [
+   "ATG",
+   "FRA",
+   "AND",
+   "BHS",
+   "FSM",
+   "NZL",
+   "AUS"
+  ]
  }
 }
