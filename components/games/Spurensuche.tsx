@@ -288,8 +288,15 @@ export function Spurensuche() {
 
   // small corner map: no zoom buttons, they would cover it
   useEffect(() => {
-    map.current?.setOptions({ zoomControl: bigMap || !playing });
-  }, [bigMap, playing, ready]);
+    map.current?.setOptions({ zoomControl: bigMap || !playing, gestureHandling: full || (playing && bigMap) ? "greedy" : "cooperative" });
+  }, [bigMap, playing, ready, full]);
+
+  // when all rounds are done, leave full screen so the result below the stage is visible
+  useEffect(() => {
+    if (!over || reveal != null || !full) return;
+    setFull(false);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }, [over, reveal, full]);
 
   const backToStart = () => {
     if (!targets || !pano.current) return;
@@ -356,8 +363,8 @@ export function Spurensuche() {
             ref={stageEl}
             className={
               full
-                ? "fixed inset-0 z-[60] bg-ink"
-                : "relative left-1/2 h-[72vh] min-h-[420px] w-[min(1240px,calc(100vw-16px))] -translate-x-1/2 overflow-hidden rounded-2xl border-2 border-line bg-ink/10"
+                ? "fixed inset-0 z-[60] h-[100dvh] bg-ink"
+                : "relative left-1/2 h-[56svh] min-h-[340px] w-[min(1240px,calc(100vw-32px))] sm:h-[72vh] sm:min-h-[420px] sm:w-[min(1240px,calc(100vw-16px))] -translate-x-1/2 overflow-hidden rounded-2xl border-2 border-line bg-ink/10"
             }
           >
             <div ref={svEl} className="absolute inset-0" aria-label={t("Street-View-Ansicht", "Street View")} />
@@ -370,7 +377,8 @@ export function Spurensuche() {
             <button
               type="button"
               onClick={toggleFull}
-              className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/95 shadow"
+              className="absolute right-3 top-3 z-40 grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,.35)]"
+              style={full ? { top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))" } : undefined}
               aria-label={full ? t("Vollbild beenden", "Exit full screen") : t("Vollbild", "Full screen")}
               title={full ? t("Vollbild beenden", "Exit full screen") : t("Vollbild", "Full screen")}
             >
@@ -379,7 +387,7 @@ export function Spurensuche() {
               </svg>
             </button>
             {full && (
-              <span className="absolute left-3 top-16 z-10 rounded-full bg-white/95 px-3 py-1.5 text-sm font-bold shadow sm:left-1/2 sm:top-3 sm:-translate-x-1/2">
+              <span className="pointer-events-none absolute left-3 top-16 z-40 rounded-full bg-white/95 px-3 py-1.5 text-sm font-bold shadow sm:left-1/2 sm:top-3 sm:-translate-x-1/2" style={{ marginTop: "env(safe-area-inset-top)" }}>
                 {over && reveal == null ? t("Alle Runden", "All rounds") : t(`Runde ${idx + 1} von ${ROUNDS}`, `Round ${idx + 1} of ${ROUNDS}`)} · {total} {t("Punkte", "points")}
               </span>
             )}
