@@ -398,5 +398,25 @@
    "NZL",
    "AUS"
   ]
+ },
+ "2026-12-08": {
+  "qs": [
+   "x-peking-2022-medaille",
+   "x-frauen-wm-2019-teilnehmer",
+   "top-area",
+   "kont-Asien+pop>100000000",
+   "sub-Southern Asia+top-elev",
+   "kont-Asien+top-rail",
+   "kont-Asien+area>3000000"
+  ],
+  "path": [
+   "NOR",
+   "FRA",
+   "RUS",
+   "BGD",
+   "AFG",
+   "IND",
+   "CHN"
+  ]
  }
 }
