@@ -3,12 +3,13 @@
 /** /spielstand: link this device with others (show a code here, or enter the code from the other device). */
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/Link";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import { isIOS, isStandalone } from "@/lib/push";
 import { createCode, disconnect, joinWithCode, syncMeta, syncNow, SYNC_EVENT } from "@/lib/sync";
 
 export function SyncPanel() {
   const t = useT();
+  const lang = useLang();
   const [ready, setReady] = useState(false);
   const [linked, setLinked] = useState(false);
   const [at, setAt] = useState<number | null>(null);
@@ -96,7 +97,7 @@ export function SyncPanel() {
     setBusy(null);
   };
 
-  const time = at ? new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : null;
+  const time = at ? new Date(at).toLocaleTimeString(lang === "en" ? "en-GB" : "de-DE", { hour: "2-digit", minute: "2-digit" }) : null;
   const otherDevice = ios
     ? standalone
       ? t("in Safari", "in Safari")
