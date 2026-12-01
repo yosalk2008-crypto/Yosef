@@ -210,6 +210,7 @@ function Menu({ onClose, path }: { onClose: () => void; path: string }) {
               ["/quiz", t("Alle Quizze", "All quizzes"), t("Flaggen, Hauptstädte, Umrisse, Karte", "Flags, capitals, outlines, map")],
               ["/archiv", t("Archiv", "Archive"), t("Alle früheren Tagesrätsel", "All past daily puzzles")],
               ["/laender", t("Alle Länder", "All countries"), t("Steckbriefe zu jedem Land", "A fact sheet for every country")],
+              ["/spielstand", t("Spielstand auf allen Geräten", "Progress on every device"), t("Safari, App und Computer verbinden", "Link Safari, app and computer")],
             ].map(([href, title, sub], k) => (
               <Link key={href} href={href} className={`flex items-center gap-3 px-4 py-3 hover:bg-surface ${k ? "border-t-2 border-line" : ""} ${here(href) ? "bg-surface" : ""}`}>
                 <span className="flex min-w-0 flex-1 flex-col">

@@ -5,6 +5,7 @@ import { EasterEggs } from "@/components/EasterEggs";
 import { LangProvider } from "@/components/LangProvider";
 import { Analytics } from "@vercel/analytics/next";
 import { ServiceWorker } from "@/components/AppCard";
+import { SyncAgent } from "@/components/SyncAgent";
 import type { Lang } from "@/lib/i18n";
 import "@/app/globals.css";
 
@@ -37,6 +38,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
         </LangProvider>
         <Analytics />
         <ServiceWorker />
+        <SyncAgent />
       </body>
     </html>
   );

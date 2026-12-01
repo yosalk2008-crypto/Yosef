@@ -90,6 +90,18 @@ function DatenschutzDe() {
         </p>
       </div>
       <div>
+        <h2>3d. Spielstand auf mehreren Geräten</h2>
+        <p>
+          Nur wenn Sie unter „Spielstand auf allen Geräten“ Geräte miteinander verbinden, wird Ihr Spielstand
+          (Ergebnisse, Serie, gewählter Name, Fortschritt in den Spielen) bei Supabase (siehe 3b) gespeichert und
+          mit Ihren verbundenen Geräten abgeglichen. Zugeordnet wird er nur über einen zufälligen Schlüssel, der in
+          Ihren Browsern liegt; wir speichern davon nur einen Hash, keine E-Mail-Adresse und kein Konto. Der
+          Kopplungscode ist 15 Minuten gültig. Rechtsgrundlage ist die Bereitstellung der von Ihnen gewünschten
+          Funktion (Art. 6 Abs. 1 lit. b DSGVO). Mit „Dieses Gerät trennen“ endet der Abgleich; die Löschung des
+          gespeicherten Stands können Sie per E-Mail verlangen.
+        </p>
+      </div>
+      <div>
         <h2>4. Kontakt per E-Mail oder Telefon</h2>
         <p>
           Wenn Sie uns per E-Mail oder telefonisch kontaktieren, verarbeiten wir Ihre Angaben zur
@@ -195,6 +207,16 @@ function PrivacyEn() {
           other players on the same server. This runs through Supabase&apos;s real-time service (see 3b); the game data is not stored in a
           database and is gone once the server closes. Public servers appear with their name (e.g. “Sam&apos;s server”) in the list of open
           servers. The legal basis is providing the feature you requested (Art. 6(1)(b) GDPR).
+        </p>
+      </div>
+      <div>
+        <h2>3d. Progress on several devices</h2>
+        <p>
+          Only if you link devices under “Your progress on every device” is your game progress (results, streak, chosen name, progress in the
+          games) stored at Supabase (see 3b) and kept in step between your linked devices. It is only tied to a random key kept in your
+          browsers; we store just a hash of it – no email address, no account. A pairing code is valid for 15 minutes. The legal basis is
+          providing the feature you requested (Art. 6(1)(b) GDPR). “Unlink this device” stops syncing; you can ask us by email to delete the
+          stored progress.
         </p>
       </div>
       <div>

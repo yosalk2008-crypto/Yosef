@@ -6,6 +6,8 @@
  */
 import { useEffect, useState } from "react";
 import { useLang, useT } from "@/lib/i18n";
+import Link from "@/components/Link";
+import { syncMeta } from "@/lib/sync";
 import { currentSubscription, disableReminder, enableReminder, isIOS, isStandalone, pushSupported } from "@/lib/push";
 
 /** Reminder (web push) stays hidden until the backend is live: set NEXT_PUBLIC_PUSH=1 in Vercel. */
@@ -19,6 +21,7 @@ export function AppCard() {
   const [ready, setReady] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [standalone, setStandalone] = useState(false);
+  const [linked, setLinked] = useState(false);
   const [ios, setIos] = useState(false);
   const [canPush, setCanPush] = useState(false);
   const [on, setOn] = useState(false);
@@ -37,11 +40,13 @@ export function AppCard() {
     if (PUSH_ON) currentSubscription().then((s) => setOn(!!s)).catch(() => {});
     const onBip = (e: Event) => { e.preventDefault(); setBip(e as BIPEvent); };
     window.addEventListener("beforeinstallprompt", onBip);
+    setLinked(!!syncMeta()?.key);
     setReady(true);
     return () => window.removeEventListener("beforeinstallprompt", onBip);
   }, []);
 
-  if (!ready || (hidden && !standalone) || (standalone && !PUSH_ON)) return null;
+  // in the home-screen app the card offers to take over the progress from Safari (until linked) and the reminder
+  if (!ready || (hidden && !standalone) || (standalone && !PUSH_ON && linked)) return null;
 
   const toggle = async () => {
     setBusy(true);
@@ -77,11 +82,13 @@ export function AppCard() {
         <img src="/icon.png" alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-2xl bg-white p-1.5 shadow-[0_3px_0_#8fbccb]" />
         <div>
           <p className="font-display text-[24px] font-semibold leading-tight sm:text-[28px]">
-            {standalone ? t("Tägliche Erinnerung", "Daily reminder") : t("Koshertrivia als App", "Koshertrivia as an app")}
+            {standalone ? (linked ? t("Tägliche Erinnerung", "Daily reminder") : t("Willkommen in der App!", "Welcome to the app!")) : t("Koshertrivia als App", "Koshertrivia as an app")}
           </p>
           <p className="mt-1 max-w-xl text-[15px] font-semibold text-ink/75 sm:text-base">
             {standalone
-              ? t("Jeden Morgen um 7 Uhr eine Mitteilung, wenn die neuen Rätsel da sind.", "A notification every morning at 7 when the new puzzles are out.")
+              ? linked
+                ? t("Jeden Morgen um 7 Uhr eine Mitteilung, wenn die neuen Rätsel da sind.", "A notification every morning at 7 when the new puzzles are out.")
+                : t("Die App hat ihren eigenen Speicher. Hol dir deine Serie und Ergebnisse aus Safari – einmal verbinden, danach bleibt alles gleich.", "The app has its own storage. Bring over your streak and results from Safari – link once and everything stays in step.")
               : ios
                 ? t("Tippe unten in Safari auf Teilen (□↑) und dann auf „Zum Home-Bildschirm“. Dann startet Koshertrivia wie eine App – ohne App Store" + (PUSH_ON ? ", und du kannst dich jeden Morgen erinnern lassen." : "."), "In Safari tap Share (□↑), then “Add to Home Screen”. Koshertrivia then opens like an app – no App Store needed" + (PUSH_ON ? ", and you can get a reminder every morning." : "."))
                 : t("Auf den Startbildschirm legen und wie eine App spielen – ohne App Store. Spiele, die du schon geöffnet hast, gehen auch offline.", "Put it on your home screen and play it like an app – no App Store. Games you opened before also work offline.")}
@@ -98,6 +105,11 @@ export function AppCard() {
           >
             {t("Als App installieren", "Install as app")}
           </button>
+        )}
+        {!linked && (
+          <Link href="/spielstand" className={standalone ? "btn-primary px-5" : "btn-ghost px-5"}>
+            {standalone ? t("Spielstand aus Safari holen", "Get my progress from Safari") : t("Spielstand verbinden", "Link my progress")}
+          </Link>
         )}
         {canPush && (
           <button type="button" className={on ? "btn-ghost px-5" : "btn-primary px-5"} disabled={busy} onClick={toggle} aria-pressed={on}>
