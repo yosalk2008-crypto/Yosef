@@ -20,9 +20,11 @@ Repo: GitHub yosalk2008-crypto/Yosef (Next.js 15). Produktions-Branch: claude/lo
 - Die Länderliste muss **vollständig und richtig** sein – jedes passende Land ist eine richtige Antwort. Nur Fakten, bei denen du dir sicher bist; im Zweifel mit Websuche/WebFetch (z. B. Wikipedia-Listen, CIA World Factbook) prüfen, das ist ausdrücklich erlaubt. Die Shell erreicht nur GitHub und Paket-Server. Eine Quelle in `src` angeben.
 - Länder-IDs: ISO-Alpha-3 wie in lib/data/countries.json (Kosovo = XKX). Überseegebiete zählen zu ihrem Land (Grönland → DNK, Falklandinseln → GBR, Neukaledonien/Französische Südgebiete/Französisch-Guayana → FRA, Puerto Rico → USA).
 - Fernweh: 3–30 Länder; Gipfelsturm: 1–60.
-- Kreativ und überraschend wie bei farflung: Tiere, Pflanzen, Essen (ohne Klischees), Flaggen, Sport, Bauwerke, Natur, Flüsse, Gebirge, Sprachen, Namen, Geschichte, Rekorde, Kultur. Keine reinen Fläche-/Einwohner-Fragen (die gibt es schon).
-- Nichts, was sich ständig ändert (keine „aktueller Kader“, keine Tabellenstände); feste Ereignisse wie vergangene WMs sind in Ordnung.
-- Keine Politik, keine Religionen gegeneinander, nichts Verletzendes, keine Stereotype. Nahost-Konflikt meiden. **Israel und Palästina nie als Antwort**, Westsahara auch nicht.
+- **Wunsch des Nutzers (2.12.2026): weg von Flüssen, Seen, Gebirgen – hin zu „Welt“-Fragen.** Seine Beispiele, „solche Fragen sind geil“: Sportevents (Gastgeber, Sieger), Gebäude über 300 m, unter X % Einkommensteuer, mehrheitlich muslimisch/christlich, Top 15 Ölreserven, Top 10 Olivenöl-Exporteure, mindestens eine Megastadt, ein Land mit McDonald’s / Raising Cane’s, über 10 Mio. Touristen, TikTok gesperrt. Also: Marken und Ketten, Apps, Wirtschaft und Rohstoffe, Rekorde, Bauwerke, Steuern, Tourismus, Sport, Popkultur (ESC), Essen und Getränke als Export. Ist eine Liste zu lang (> 30), auf einen Kontinent eingrenzen („in Afrika mit McDonald’s“). Neue reine Erdkunde-Hinweise (Fluss, See, Meer, Gebirge, Wüste, Linie auf der Karte) nur noch selten schreiben und dann in `GEO_KEYS` eintragen – der Plan nimmt höchstens einen pro Tag.
+- Tiere, Flaggen, Sprachen, Namen, Geschichte und Kultur bleiben erlaubt. Keine reinen Fläche-/Einwohner-Fragen (die gibt es schon).
+- Was sich ändern kann (Ketten, App-Sperren, Rankings), mit Stand und Quelle in `src` (z. B. „OPEC ASB 2026“), nur mit aktueller Quelle. Keine Tagesaktualitäten wie Kader oder Tabellenstände.
+- Kein Krieg als Hinweis (z. B. „Land mit Krieg seit 1946“) – zu umstritten und berührt den Nahost-Konflikt.
+- Keine Politik, keine Religionen gegeneinander (Mehrheitsreligion als neutrale Tatsache ist in Ordnung), nichts Verletzendes, keine Stereotype. Nahost-Konflikt meiden. **Israel und Palästina nie als Antwort**, Westsahara auch nicht.
 - Deutsch und Englisch natürlich formuliert; `note` erklärt in einem Satz etwas Interessantes zur Frage.
 
 ## Bericht

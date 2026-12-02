@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync } from "fs";
 import { addDays, day0750 } from "../../lib/daily";
 import { CLUES_PER_DAY, creativePool } from "../../lib/fernweh";
+import { GEO_KEYS } from "../../lib/fernweh-kreativ";
 import { buildPuzzle, freshTheme, theme } from "../../lib/gipfel";
 import { rng } from "../../lib/gipfel/core";
 
@@ -39,14 +40,18 @@ let short = 0;
       short += CLUES_PER_DAY;
       continue;
     }
-    // five clues that do not overlap much (no two with mostly the same countries)
+    // five clues that do not overlap much (no two with mostly the same countries) and at most one pure
+    // geography clues (rivers, lakes, mountains …) – the user wants mostly "world" clues (2.12.2026)
     const r = rng(`plan:fernweh:${d}`);
     const pick: typeof free = [];
     const cands = [...free];
+    const worldLeft = () => cands.filter((c) => !GEO_KEYS.has(c.key)).length;
     while (pick.length < CLUES_PER_DAY && cands.length) {
       const c = cands.splice(Math.floor(r() * cands.length), 1)[0];
       const overlap = pick.some((p) => c.ids.filter((id) => p.ids.includes(id)).length > Math.min(c.ids.length, p.ids.length) / 2);
-      if (!overlap || cands.length < CLUES_PER_DAY - pick.length) pick.push(c);
+      const tooGeo = GEO_KEYS.has(c.key) && pick.filter((p) => GEO_KEYS.has(p.key)).length >= 1 && worldLeft() > 0;
+      if ((!overlap && !tooGeo) || cands.length < CLUES_PER_DAY - pick.length) pick.push(c);
+      else if (tooGeo) continue;
     }
     fw[d] = pick.map((c) => c.key);
     free = free.filter((c) => !fw[d].includes(c.key));

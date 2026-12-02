@@ -14,6 +14,21 @@ export type KreativClue = {
   extra?: Record<string, [string, string]>;
 };
 
+/**
+ * Pure geography clues (rivers, lakes, seas, mountains, deserts, lines on the map). The day plan uses at most
+ * one of them per expedition – the user wants mostly "world" clues: brands, sport events, records, economy.
+ */
+export const GEO_KEYS = new Set([
+  "k-alpen", "k-amazonas", "k-sahara", "k-donau", "k-donau-hauptstadt", "k-nil", "k-aequator", "k-achttausender",
+  "k-kaspisch", "k-polarkreis", "k-fjorde", "k-zwei-ozeane", "k-hochhauptstadt", "k-rhein", "k-mekong", "k-victoriasee",
+  "k-ostsee", "k-schwarzes-meer", "k-anden", "k-sambesi", "k-tanganjikasee", "k-wendekreis-steinbock", "k-karpaten", "k-bodensee",
+  "k-parana", "k-tschadsee", "k-limpopo", "k-pyrenaeen", "k-adria", "k-atlasgebirge", "k-senegal-fluss", "k-nullmeridian",
+  "k-nordsee", "k-oranje", "k-okavango", "k-gambia-fluss", "k-prespasee", "k-pantanal", "k-wattenmeer", "k-mosel",
+  "k-malawisee", "k-maas", "k-borneo", "k-amu-darja", "k-golf-von-bengalen", "k-drau", "k-theiss", "k-kalahari",
+  "k-uruguay-fluss", "k-save", "k-brahmaputra", "k-daugava", "k-namib", "k-oder", "k-mur", "k-saluen",
+  "k-niger-fluss"
+]);
+
 export const KREATIV: KreativClue[] = [
   // ---------- animals ----------
   {
@@ -1241,5 +1256,164 @@ export const KREATIV: KreativClue[] = [
     note: ["Simón Bolívar träumte von einem großen Staat im Norden Südamerikas – er zerfiel schon nach zwölf Jahren.", "Simón Bolívar dreamed of one great state in northern South America – it broke apart after only twelve years."],
     src: "Encyclopaedia Britannica (Gran Colombia)",
     extra: { PAN: ["Panama blieb danach noch bis 1903 bei Kolumbien.", "Panama then stayed part of Colombia until 1903."] },
+  },
+  // ---------- Wirtschaft, Alltag, Popkultur (Wunsch 2.12.2026: „Solche Fragen sind geil“) ----------
+  {
+    key: "k-oel-top15",
+    de: "Ein Land unter den 15 mit den größten Ölreserven der Welt.",
+    en: "A country among the 15 with the world’s largest oil reserves.",
+    ids: ["VEN", "SAU", "IRN", "IRQ", "ARE", "KWT", "RUS", "LBY", "USA", "NGA", "CHN", "KAZ", "QAT", "BRA", "DZA"],
+    note: ["Venezuela hat die größten Reserven – fördert aber weniger als 1 % des Weltöls. Kanada fehlt, weil die OPEC Ölsande nicht mitzählt.", "Venezuela has the largest reserves – yet produces under 1 % of the world’s oil. Canada is missing because OPEC doesn’t count oil sands."],
+    src: "OPEC Annual Statistical Bulletin 2026 (Reserven Ende 2025)",
+    extra: { VEN: ["Rund 304 Milliarden Barrel – Platz 1.", "About 304 billion barrels – number one."], DZA: ["Platz 15 mit rund 12 Milliarden Barrel.", "Number 15 with about 12 billion barrels."] },
+  },
+  {
+    key: "k-olivenoel-export",
+    de: "Ein Land unter den 10 größten Olivenöl-Exporteuren.",
+    en: "A country among the 10 biggest olive oil exporters.",
+    ids: ["ESP", "ITA", "TUN", "PRT", "GRC", "TUR", "SYR", "ARG", "CHL", "MAR"],
+    note: ["Spanien allein liefert über 40 % des weltweit exportierten Olivenöls.", "Spain alone ships more than 40 % of the world’s exported olive oil."],
+    src: "Internationaler Olivenrat / GPP (Durchschnitt 2022–2025)",
+    extra: { TUN: ["Tunesien ist die Nummer 3 – vor Portugal und Griechenland.", "Tunisia is number 3 – ahead of Portugal and Greece."], ARG: ["Argentinien exportiert vor allem in die USA und nach Brasilien.", "Argentina exports mostly to the US and Brazil."] },
+  },
+  {
+    key: "k-megastadt",
+    de: "Ein Land mit mindestens einer Megastadt (über 10 Millionen Einwohner).",
+    en: "A country with at least one megacity (over 10 million people).",
+    ids: ["IDN", "BGD", "JPN", "IND", "CHN", "EGY", "PHL", "KOR", "PAK", "THA", "NGA", "AGO", "COD", "MEX", "BRA", "ARG", "COL", "PER", "TUR", "RUS", "GBR", "USA"],
+    note: ["Nach der neuen UN-Zählung ist Jakarta mit fast 42 Millionen die größte Stadt der Welt – vor Dhaka und Tokio.", "By the UN’s new count Jakarta, with almost 42 million, is the world’s biggest city – ahead of Dhaka and Tokyo."],
+    src: "UN World Urbanization Prospects 2025",
+    extra: { AGO: ["Luanda ist über die 10-Millionen-Marke gewachsen.", "Luanda has grown past the 10 million mark."], GBR: ["London ist eine von nur drei Megastädten in Europa.", "London is one of only three megacities in Europe."] },
+  },
+  {
+    key: "k-tiktok-gesperrt",
+    de: "Ein Land, in dem TikTok komplett gesperrt ist.",
+    en: "A country where TikTok is completely blocked.",
+    ids: ["IND", "CHN", "IRN", "AFG", "PRK", "UZB", "JOR", "SOM", "SEN", "TJK", "KGZ", "GAB"],
+    note: ["Indien sperrte TikTok schon 2020 – damals der größte Markt der App. In China gibt es stattdessen die Schwester-App Douyin.", "India banned TikTok back in 2020 – then the app’s biggest market. China has the sister app Douyin instead."],
+    src: "Mappr: Where TikTok is banned (2026), Wikipedia: Censorship of TikTok",
+    extra: { CHN: ["TikTok gehört einer chinesischen Firma – in China selbst gibt es nur Douyin.", "TikTok belongs to a Chinese company – China itself only has Douyin."], GAB: ["Gabun kam 2026 neu dazu.", "Gabon joined the list in 2026."] },
+  },
+  {
+    key: "k-raising-canes",
+    de: "Ein Land mit einem Raising Cane’s.",
+    en: "A country with a Raising Cane’s.",
+    ids: ["USA", "KWT", "SAU", "ARE", "BHR", "QAT"],
+    note: ["Die Chicken-Finger-Kette aus Louisiana gibt es außerhalb der USA bisher nur am Golf – London und Mexiko sind angekündigt.", "The Louisiana chicken-finger chain only exists outside the US in the Gulf so far – London and Mexico are announced."],
+    src: "Raising Cane’s / Alshaya Group",
+    extra: { KWT: ["Kuwait war 2015 das erste Land außerhalb der USA.", "Kuwait was the first country outside the US, in 2015."] },
+  },
+  {
+    key: "k-mcdonalds-afrika",
+    de: "Ein Land in Afrika mit McDonald’s.",
+    en: "A country in Africa with McDonald’s.",
+    ids: ["EGY", "MAR", "ZAF", "MUS"],
+    note: ["In 50 von 54 afrikanischen Ländern gibt es keinen einzigen McDonald’s – auch nicht in Nigeria.", "50 of Africa’s 54 countries don’t have a single McDonald’s – not even Nigeria."],
+    src: "McDonald’s Restaurants by Country",
+    extra: { MAR: ["Casablanca bekam 1992 den ersten McDonald’s Afrikas.", "Casablanca got Africa’s first McDonald’s in 1992."] },
+  },
+  {
+    key: "k-touristen-afrika",
+    de: "Ein Land in Afrika mit über 10 Millionen Touristen im Jahr.",
+    en: "A country in Africa with more than 10 million tourists a year.",
+    ids: ["MAR", "EGY", "TUN"],
+    note: ["2024 überholte Marokko mit 17,4 Millionen Besuchern erstmals Ägypten.", "In 2024 Morocco overtook Egypt for the first time, with 17.4 million visitors."],
+    src: "Tourismusministerien 2024 (via IOL)",
+    extra: { TUN: ["Knapp geschafft: 10,25 Millionen.", "Only just: 10.25 million."] },
+  },
+  {
+    key: "k-wolkenkratzer-300",
+    de: "Ein Land mit einem Gebäude von mindestens 300 Metern Höhe.",
+    en: "A country with a building at least 300 metres tall.",
+    ids: ["ARE", "MYS", "CHN", "SAU", "KOR", "USA", "TWN", "RUS", "VNM", "KWT", "EGY", "IDN", "TUR", "JPN", "AUS", "IND", "PHL", "POL", "KAZ", "GBR", "MEX", "THA", "QAT", "CHL"],
+    note: ["Über 300 Meter heißt „Supertall“ – China hat mehr davon als alle anderen Länder zusammen.", "Over 300 metres is called “supertall” – China has more of them than all other countries combined."],
+    src: "CTBUH / Liste der höchsten Gebäude je Land",
+    extra: {
+      POL: ["Der Varso Tower in Warschau (310 m) ist das höchste Haus der EU.", "Varso Tower in Warsaw (310 m) is the EU’s tallest building."],
+      CHL: ["Die Gran Torre Costanera in Santiago – genau 300 Meter.", "Gran Torre Costanera in Santiago – exactly 300 metres."],
+      EGY: ["Der Iconic Tower in der neuen Hauptstadt (394 m).", "The Iconic Tower in the new capital (394 m)."],
+    },
+  },
+  {
+    key: "k-keine-einkommensteuer",
+    de: "Ein Land ohne Einkommensteuer.",
+    en: "A country with no income tax.",
+    ids: ["ARE", "QAT", "KWT", "BHR", "SAU", "OMN", "BRN", "BHS", "MCO", "ATG", "KNA", "VUT"],
+    note: ["Die Golfstaaten leben vom Öl, Monaco und die Bahamas von reichen Zuzüglern und Touristen. Oman führt ab 2028 eine Steuer ein.", "The Gulf states live off oil, Monaco and the Bahamas off wealthy residents and tourists. Oman brings in a tax from 2028."],
+    src: "PwC Worldwide Tax Summaries / Wego 2026",
+  },
+  {
+    key: "k-flat-tax-10",
+    de: "Ein Land in Europa, in dem auch Spitzenverdiener höchstens 10 % Einkommensteuer zahlen.",
+    en: "A European country where even top earners pay at most 10 % income tax.",
+    ids: ["BGR", "ROU", "BIH", "MKD", "XKX", "AND", "MCO"],
+    note: ["Bulgarien und Rumänien haben eine „Flat Tax“ von 10 % – zum Vergleich: In Deutschland sind es bis zu 45 %.", "Bulgaria and Romania have a 10 % flat tax – for comparison, Germany goes up to 45 %."],
+    src: "PwC Worldwide Tax Summaries",
+    extra: { MCO: ["Monaco erhebt gar keine Einkommensteuer.", "Monaco charges no income tax at all."] },
+  },
+  {
+    key: "k-em-gastgeber",
+    de: "Ein Land, in dem schon Spiele einer Fußball-Europameisterschaft (Männer) stattfanden.",
+    en: "A country that has hosted matches of a men’s European Football Championship.",
+    ids: ["FRA", "ESP", "ITA", "BEL", "SRB", "HRV", "DEU", "SWE", "GBR", "NLD", "PRT", "AUT", "CHE", "POL", "UKR", "DNK", "HUN", "ROU", "AZE", "RUS"],
+    note: ["Bei der EM 2021 wurde in elf Ländern gespielt – von Baku bis Glasgow.", "Euro 2020 (played in 2021) was spread across eleven countries – from Baku to Glasgow."],
+    src: "UEFA",
+    extra: {
+      SRB: ["Als Teil Jugoslawiens 1976 (Belgrad).", "As part of Yugoslavia in 1976 (Belgrade)."],
+      HRV: ["Als Teil Jugoslawiens 1976 (Zagreb).", "As part of Yugoslavia in 1976 (Zagreb)."],
+      AZE: ["Baku war 2021 einer der elf Spielorte.", "Baku was one of the eleven venues in 2021."],
+    },
+  },
+  {
+    key: "k-afrika-cup-sieger",
+    de: "Ein Land, das schon den Afrika-Cup gewonnen hat.",
+    en: "A country that has won the Africa Cup of Nations.",
+    ids: ["EGY", "CMR", "GHA", "NGA", "CIV", "DZA", "COD", "ZMB", "SEN", "ZAF", "TUN", "MAR", "SDN", "ETH", "COG"],
+    note: ["Ägypten ist mit sieben Titeln Rekordsieger. Das Finale 2025 gewann Senegal – der Titel ging später am grünen Tisch an Marokko.", "Egypt holds the record with seven titles. Senegal won the 2025 final – the title was later awarded to Morocco by appeal."],
+    src: "CAF",
+    extra: { ETH: ["Gewann 1962 als Gastgeber.", "Won in 1962 as hosts."], COD: ["Zweimal, beide Male noch als Zaire bzw. Kongo-Kinshasa.", "Twice – as Congo-Kinshasa and as Zaire."] },
+  },
+  {
+    key: "k-muslimisch-afrika",
+    de: "Ein Land in Afrika, in dem die Mehrheit muslimisch ist.",
+    en: "A country in Africa where most people are Muslim.",
+    ids: ["EGY", "DZA", "MAR", "TUN", "LBY", "SDN", "SOM", "DJI", "COM", "MRT", "SEN", "GMB", "GIN", "SLE", "MLI", "NER", "BFA", "TCD"],
+    note: ["Von Marokko bis Somalia – fast der ganze Norden und Westen Afrikas ist mehrheitlich muslimisch.", "From Morocco to Somalia – almost all of northern and western Africa is majority Muslim."],
+    src: "Pew Research Center",
+    extra: { SLE: ["Rund drei Viertel sind Muslime – trotz englischer Kolonialzeit.", "About three quarters are Muslim – despite the British colonial era."] },
+  },
+  {
+    key: "k-muslimisch-europa",
+    de: "Ein Land in Europa, in dem die Mehrheit muslimisch ist.",
+    en: "A country in Europe where most people are Muslim.",
+    ids: ["ALB", "XKX", "BIH"],
+    note: ["Die Türkei zählt hier zu Asien – in Europa bleiben drei Länder auf dem Balkan.", "Turkey counts as Asia here – that leaves three Balkan countries in Europe."],
+    src: "Pew Research Center",
+  },
+  {
+    key: "k-christlich-asien",
+    de: "Ein Land in Asien, in dem die Mehrheit christlich ist.",
+    en: "A country in Asia where most people are Christian.",
+    ids: ["PHL", "TLS", "GEO", "ARM"],
+    note: ["Die Philippinen sind das größte christliche Land Asiens, Armenien war 301 das erste christliche Land der Welt.", "The Philippines is Asia’s largest Christian country; Armenia became the world’s first Christian state in 301."],
+    src: "Pew Research Center",
+  },
+  {
+    key: "k-atomtest",
+    de: "Ein Land, das schon Atomwaffen getestet hat.",
+    en: "A country that has tested nuclear weapons.",
+    ids: ["USA", "RUS", "GBR", "FRA", "CHN", "IND", "PAK", "PRK"],
+    note: ["Der erste Test war 1945 in New Mexico, der bisher letzte 2017 in Nordkorea.", "The first test was in New Mexico in 1945, the latest so far in North Korea in 2017."],
+    src: "CTBTO",
+    extra: { RUS: ["Die Tests fanden noch als Sowjetunion statt.", "The tests were carried out as the Soviet Union."] },
+  },
+  {
+    key: "k-esc-sieger",
+    de: "Ein Land, das schon den Eurovision Song Contest gewonnen hat.",
+    en: "A country that has won the Eurovision Song Contest.",
+    ids: ["IRL", "SWE", "FRA", "LUX", "GBR", "NLD", "NOR", "DNK", "ITA", "ESP", "CHE", "DEU", "MCO", "BEL", "AUT", "EST", "LVA", "TUR", "GRC", "FIN", "SRB", "RUS", "UKR", "AZE", "PRT", "BGR"],
+    note: ["Irland und Schweden haben je sieben Mal gewonnen. 2026 siegte zum ersten Mal Bulgarien.", "Ireland and Sweden have won seven times each. In 2026 Bulgaria won for the first time."],
+    src: "EBU / Eurovision.tv",
+    extra: { BGR: ["2026 in Wien mit „Bangaranga“.", "In Vienna in 2026 with “Bangaranga”."], AZE: ["2011 in Düsseldorf.", "In Düsseldorf in 2011."], PRT: ["2017 mit „Amar pelos dois“.", "In 2017 with “Amar pelos dois”."] },
   },
 ];

@@ -418,5 +418,45 @@
    "IND",
    "CHN"
   ]
+ },
+ "2026-12-09": {
+  "qs": [
+   "gdppc<2000",
+   "kont-Afrika+net<40",
+   "kont-Afrika+birth>30",
+   "kont-Afrika+urban<40",
+   "sub-Eastern Africa+binnen",
+   "sub-Western Africa+pop>20000000",
+   "kont-Afrika+top-pop"
+  ],
+  "path": [
+   "AFG",
+   "BEN",
+   "AGO",
+   "BFA",
+   "BDI",
+   "CIV",
+   "ETH"
+  ]
+ },
+ "2026-12-10": {
+  "qs": [
+   "x-wm-2018-teilnehmer",
+   "x-wm-2010-teilnehmer",
+   "kont-Afrika+area>500000",
+   "x-davis-cup-sieger",
+   "sub-Southern Europe+urban>80",
+   "sub-Southern Europe+coast>3000",
+   "sub-Southern Europe+elev>3000"
+  ],
+  "path": [
+   "RUS",
+   "ZAF",
+   "EGY",
+   "USA",
+   "AND",
+   "GRC",
+   "ITA"
+  ]
  }
 }
