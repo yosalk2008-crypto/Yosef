@@ -458,5 +458,25 @@
    "GRC",
    "ITA"
   ]
+ },
+ "2026-12-11": {
+  "qs": [
+   "x-wm-2014-teilnehmer",
+   "x-frauen-wm-2023-teilnehmer",
+   "x-conmebol",
+   "kont-Südamerika+forest>50",
+   "kont-Südamerika+pop>20000000",
+   "kont-Südamerika+pop>50000000",
+   "kont-Südamerika+top-coast"
+  ],
+  "path": [
+   "MEX",
+   "NZL",
+   "BOL",
+   "GUY",
+   "ARG",
+   "COL",
+   "BRA"
+  ]
  }
 }
