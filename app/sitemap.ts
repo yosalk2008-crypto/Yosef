@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/andere-spiele",
     ...(ROCKET_FOOTBALL_ENABLED ? ["/rocket-football"] : []),
     "/cart-race",
+    "/schach",
     "/koscher",
     "/halal",
     "/multiplayer",

@@ -700,3 +700,15 @@ h3,
 @keyframes quiz-wait { from { width: 0; } to { width: 100%; } }
 .quiz-wait { animation: quiz-wait linear forwards; }
 @media (prefers-reduced-motion: reduce) { .quiz-wait { animation: none; width: 100%; } }
+
+/* Schach: der letzte Zug gleitet ins Zielfeld */
+@keyframes ch-slide {
+  from {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="ch-slide"] {
+    animation: none !important;
+  }
+}

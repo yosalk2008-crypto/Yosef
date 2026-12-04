@@ -29,6 +29,7 @@ import {
   tabId,
   tiefgangQ,
   validCode,
+  isChessCode,
   type AnswerMsg,
   type GameId,
   type HostSave,
@@ -46,6 +47,7 @@ import { DailySolution } from "./DailySolution";
 import { prefetchOrte } from "@/lib/tiefgangOrte";
 import { CarRace, GoldRace, type RaceRow } from "./MpRace";
 import { GameArt } from "../GameArt";
+import { Piece } from "../schach/Pieces";
 import { DailyGame } from "@/app/(de)/taeglich/[spiel]/DailyGame";
 import { MpDailyContext, mpLoad, type MpDaily } from "@/lib/mpDaily";
 import { dayNumber, formatDay, type DailyResult } from "@/lib/daily";
@@ -53,7 +55,8 @@ import { localHref, useLang, useT, type Lang } from "@/lib/i18n";
 import { ansName, qHint, qText } from "@/lib/tiefgang-i18n";
 
 type Member = { name: string; host: boolean; at: number };
-type LobbyEntry = { code: string; title: string; game: GameId; players: number; phase: Phase };
+/** Chess games (/schach) wait for an opponent in the same lobby, with game "schach". */
+type LobbyEntry = { code: string; title: string; game: GameId | "schach"; players: number; phase: Phase };
 
 const NAME_KEY = "geografik:mpname";
 function storedName() {
@@ -88,9 +91,14 @@ export function Multiplayer() {
     setName(storedName());
   }, []);
 
+  // chess codes (S…) belong to /schach
+  useEffect(() => {
+    if (isChessCode(urlCode)) router.replace(localHref(lang, `/schach?code=${urlCode}`));
+  }, [urlCode, lang, router]);
+
   // coming back after a refresh: rejoin straight away (as admin if this tab created the room)
   useEffect(() => {
-    if (!me || joined || !validCode(urlCode)) return;
+    if (!me || joined || !validCode(urlCode) || isChessCode(urlCode)) return;
     const saved = loadHost(urlCode);
     const n = storedName();
     if (saved && n) setJoined({ code: urlCode, host: true });
@@ -126,6 +134,7 @@ export function Multiplayer() {
 function Start({ name, setName, initialCode, onEnter }: { name: string; setName: (s: string) => void; initialCode: string; onEnter: (code: string, host: boolean, duel?: boolean, game?: GameId) => void }) {
   const lang = useLang();
   const t = useT();
+  const router = useRouter();
   const [code, setCode] = useState(initialCode);
   const [err, setErr] = useState("");
   const invited = validCode(initialCode);
@@ -135,6 +144,10 @@ function Start({ name, setName, initialCode, onEnter }: { name: string; setName:
     if (problem) return setErr(problem);
     if (!host && !validCode(c)) return setErr(t("Der Code hat 5 Zeichen, zum Beispiel K7QXM.", "The code has 5 characters, e.g. K7QXM."));
     setErr("");
+    if (!host && isChessCode(c)) {
+      storeName(name.trim());
+      return router.push(localHref(lang, `/schach?code=${c}`));
+    }
     onEnter(c, host, duel, game);
   };
 
@@ -201,6 +214,28 @@ function Start({ name, setName, initialCode, onEnter }: { name: string; setName:
               </button>
             </div>
             <p className="mt-2 text-sm text-muted">{t("Spurensuche gibt es jetzt auch auf Servern: gleiche Orte in Street View, wer näher tippt, gewinnt.", "Where Am I? now works on servers too: the same Street View places, whoever guesses closer wins.")}</p>
+          </div>
+          <div className="chunk flex flex-col gap-4 p-5 text-white sm:col-span-2 sm:flex-row sm:items-center" style={{ background: "linear-gradient(120deg, #3f86dd 0%, #1d3f7a 60%, #2c2a35 100%)", ["--edge" as string]: "#14213d" }}>
+            <Piece p={2} className="h-14 w-14 shrink-0" />
+            <span className="flex-1">
+              <span className="block font-display text-2xl font-semibold">{t("Schach 1v1", "Chess 1v1")}</span>
+              <span className="block text-[15px] font-semibold text-white/85">{t("Eine echte Partie gegen deinen Freund, mit Uhr, Remis-Angebot und Revanche. Oder erst gegen Bots üben.", "A real game against your friend, with clock, draw offers and rematch. Or practise against bots first.")}</span>
+            </span>
+            <span className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => {
+                  if (name.trim() && !problem) storeName(name.trim());
+                  router.push(localHref(lang, "/schach?neu=online"));
+                }}
+              >
+                {t("Schach-Partie erstellen", "Create a chess game")}
+              </button>
+              <Link href="/schach" className="btn-ghost !bg-white/15 !text-white !shadow-none">
+                {t("Gegen Bots", "Vs bots")}
+              </Link>
+            </span>
           </div>
         </div>
       )}
@@ -278,9 +313,11 @@ function OpenServers({ onJoin }: { onJoin: (code: string) => void }) {
           {list.map((e) => (
             <li key={e.code} className="flex items-center gap-3 rounded-2xl bg-paper px-4 py-3">
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-display text-lg font-semibold">{serverName(e.title, lang)}</span>
+                <span className="block truncate font-display text-lg font-semibold">{e.game === "schach" ? t(`Schach mit ${e.title}`, `Chess with ${e.title}`) : serverName(e.title, lang)}</span>
                 <span className="block text-[15px] text-muted">
-                  {gameTitle(e.game, lang)} · {e.players} {e.players === 1 ? t("Spieler", "player") : t("Spieler", "players")} · {e.phase === "lobby" ? t("wartet auf den Start", "waiting to start") : e.phase === "countdown" ? t("startet gleich", "starting now") : t("Spiel läuft", "game in progress")}
+                  {e.game === "schach"
+                    ? t("Schach 1v1 · wartet auf einen Gegner", "Chess 1v1 · waiting for an opponent")
+                    : `${gameTitle(e.game, lang)} · ${e.players} ${e.players === 1 ? t("Spieler", "player") : t("Spieler", "players")} · ${e.phase === "lobby" ? t("wartet auf den Start", "waiting to start") : e.phase === "countdown" ? t("startet gleich", "starting now") : t("Spiel läuft", "game in progress")}`}
                 </span>
               </span>
               <button type="button" className={`${e.phase === "lobby" || e.phase === "countdown" ? "btn-primary" : "btn-ghost"} shrink-0`} onClick={() => onJoin(e.code)}>

@@ -174,7 +174,7 @@ function Menu({ onClose, path }: { onClose: () => void; path: string }) {
               <MoreArt game="spiele" className="h-9 w-11 shrink-0 object-contain" />
               <span className="flex min-w-0 flex-col">
                 <span className="font-display text-[15px] font-semibold leading-tight">{t("Andere Spiele", "Other games")}</span>
-                <span className="truncate text-[11px] font-bold leading-tight text-white/80">{ROCKET_FOOTBALL_ENABLED ? "Cart Race · Rocket Football" : "Cart Race"}</span>
+                <span className="truncate text-[11px] font-bold leading-tight text-white/80">{ROCKET_FOOTBALL_ENABLED ? t("Schach · Cart Race · Rocket Football", "Chess · Cart Race · Rocket Football") : t("Schach · Cart Race", "Chess · Cart Race")}</span>
               </span>
             </Link>
           </div>

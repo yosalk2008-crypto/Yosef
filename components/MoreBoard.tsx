@@ -69,7 +69,7 @@ export function MoreBoard() {
         <MoreArt game="spiele" className="h-16 w-auto shrink-0 sm:h-20" />
         <span className="flex min-w-0 flex-col">
           <span className="font-display text-[22px] font-semibold leading-tight sm:text-3xl">{t("Andere Spiele", "Other games")}</span>
-          <span className="text-[13px] font-bold leading-tight text-white/85 sm:text-base">{ROCKET_FOOTBALL_ENABLED ? t("Cart Race & Rocket Football – 3D, gegen Bots oder online", "Cart Race & Rocket Football – 3D, vs bots or online") : t("Cart Race – Kart-Rennen in 3D, gegen Bots oder online", "Cart Race – 3D kart racing, vs bots or online")}</span>
+          <span className="text-[13px] font-bold leading-tight text-white/85 sm:text-base">{ROCKET_FOOTBALL_ENABLED ? t("Schach, Cart Race & Rocket Football – gegen Bots oder online", "Chess, Cart Race & Rocket Football – vs bots or online") : t("Schach & Cart Race – gegen Bots oder online", "Chess & Cart Race – vs bots or online")}</span>
         </span>
         <span className="ml-auto hidden rounded-md bg-white px-4 py-2 font-display text-lg font-semibold text-ink sm:block">{t("Spielen", "Play")} →</span>
       </Link>

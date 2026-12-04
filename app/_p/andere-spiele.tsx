@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "@/components/Link";
 import type { Lang } from "@/lib/i18n";
 import { tr } from "@/lib/tr";
@@ -7,14 +8,43 @@ import { ROCKET_FOOTBALL_ENABLED } from "@/lib/turboball/flag";
 export const meta = (lang: Lang): Metadata => {
   const t = tr(lang);
   return {
-    title: ROCKET_FOOTBALL_ENABLED ? t("Andere Spiele – Auto-Fußball und Kart-Rennen online", "Other games – car soccer and kart racing online") : t("Andere Spiele – Kart-Rennen online", "Other games – kart racing online"),
+    title: ROCKET_FOOTBALL_ENABLED ? t("Andere Spiele – Schach, Auto-Fußball und Kart-Rennen online", "Other games – chess, car soccer and kart racing online") : t("Andere Spiele – Schach und Kart-Rennen online", "Other games – chess and kart racing online"),
     description: ROCKET_FOOTBALL_ENABLED
-      ? t("Cart Race (Kart-Rennen mit Items) und Rocket Football (Auto-Fußball): 3D-Spiele im Browser, gegen Bots oder online mit Freunden.", "Cart Race (kart racing with items) and Rocket Football (car soccer): 3D games in your browser, against bots or online with friends.")
-      : t("Cart Race: Kart-Rennen mit Items als 3D-Spiel im Browser, gegen Bots oder online mit Freunden.", "Cart Race: kart racing with items as a 3D game in your browser, against bots or online with friends."),
+      ? t("Schach, Cart Race (Kart-Rennen mit Items) und Rocket Football (Auto-Fußball) im Browser, gegen Bots oder online mit Freunden.", "Chess, Cart Race (kart racing with items) and Rocket Football (car soccer) in your browser, against bots or online with friends.")
+      : t("Schach und Cart Race (Kart-Rennen mit Items) im Browser, gegen Bots oder online mit Freunden.", "Chess and Cart Race (kart racing with items) in your browser, against bots or online with friends."),
   };
 };
 
-const ALL_GAMES = [
+const ALL_GAMES: { href: string; title: string; titleEn?: string; de: string; en: string; tagDe: string; tagEn: string; bg: string; edge: string; art: ReactNode }[] = [
+  {
+    href: "/schach",
+    title: "Schach",
+    titleEn: "Chess",
+    de: "Gegen Bots in fünf Stufen vom Anfänger bis zum Meister oder live gegen einen Freund, mit Uhr, Remis und Revanche.",
+    en: "Against bots in five levels from beginner to master, or live against a friend, with clock, draws and rematch.",
+    tagDe: "Brettspiel", tagEn: "Board game",
+    bg: "linear-gradient(135deg, #3f86dd 0%, #1d3f7a 55%, #2c2a35 100%)", edge: "#14213d",
+    art: (
+      <svg viewBox="0 0 160 100" className="h-full w-full" aria-hidden>
+        <g transform="translate(30 30) skewX(-18)">
+          {Array.from({ length: 16 }, (_, i) => (
+            <rect key={i} x={(i % 4) * 22} y={Math.floor(i / 4) * 15} width="22" height="15" fill={(i + Math.floor(i / 4)) % 2 ? "#7ca3d8" : "#eef3fb"} />
+          ))}
+          <rect x="0" y="0" width="88" height="60" fill="none" stroke="#0a1230" strokeWidth="3" />
+        </g>
+        <g transform="translate(44 6) scale(1.35)" fill="#fffdf8" stroke="#0a1230" strokeWidth="1.8" strokeLinejoin="round">
+          <path d="M14.5 34c-.4-4 1.4-6.6 3.4-9.2 1.3-1.7 2.2-3.2 2-4.9l-2.6 1.6c-1.4.9-2.4 1.6-4 1.6h-1.8c-1.6 0-2.6-1.5-2-3l2.4-5.4c1.2-3.3 3.6-6 6.6-7.4l1.5-3.4 1.6 2.6c3.2-.4 6.8.7 9.2 3.6 3.5 4.3 3.3 10.4 1 14.9-1.2 2.4-1.3 5.6-1 9z" />
+          <rect x="11" y="33.5" width="23" height="5.5" rx="2.2" />
+        </g>
+        <g transform="translate(96 24) scale(1.2)" fill="#33303d" stroke="#eef3fb" strokeWidth="1.8" strokeLinejoin="round">
+          <path d="M22.5 3.6v8.6M18.8 7.4h7.4" stroke="#fffdf8" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          <path d="M12 33.5c-3.2-6.6-3-12.2 1.2-14.2 3.6-1.6 7.2.4 9.3 4 2.1-3.6 5.7-5.6 9.3-4 4.2 2 4.4 7.6 1.2 14.2z" />
+          <path d="M22.5 23.3c-2-3.4-2.4-6.4 0-8.6 2.4 2.2 2 5.2 0 8.6z" />
+          <rect x="10" y="33.5" width="25" height="5.5" rx="2.2" />
+        </g>
+      </svg>
+    ),
+  },
   {
     href: "/cart-race",
     title: "Cart Race",
@@ -61,14 +91,14 @@ export default function Page({ lang }: { lang: Lang }) {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:pt-12">
       <h1 className="text-3xl font-semibold sm:text-4xl">{t("Andere Spiele", "Other games")}</h1>
-      <p className="mt-2 text-muted">{t("3D-Spiele zum Länger-Spielen – gegen Bots oder online mit Freunden.", "3D games for longer sessions – against bots or online with friends.")}</p>
+      <p className="mt-2 text-muted">{t("Spiele zum Länger-Spielen – gegen Bots oder online mit Freunden.", "Games for longer sessions – against bots or online with friends.")}</p>
       <div className={`mt-8 grid gap-5 ${GAMES.length > 1 ? "sm:grid-cols-2" : "max-w-md"}`}>
         {GAMES.map((g) => (
           <Link key={g.href} href={g.href} className="chunk group flex flex-col overflow-hidden text-white" style={{ background: g.bg, ["--edge" as string]: g.edge }}>
             <div className="relative h-44 px-6 pt-5 transition-transform group-hover:scale-[1.03]">{g.art}</div>
             <div className="flex flex-1 flex-col gap-2 bg-black/25 px-5 pb-5 pt-4">
               <span className="w-fit rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide">{t(g.tagDe, g.tagEn)}</span>
-              <span className="font-display text-3xl font-semibold leading-none">{g.title}</span>
+              <span className="font-display text-3xl font-semibold leading-none">{lang === "en" && g.titleEn ? g.titleEn : g.title}</span>
               <span className="text-sm font-bold leading-snug text-white/85">{t(g.de, g.en)}</span>
               <span className="mt-auto w-fit rounded-md bg-white px-4 py-2 font-display text-lg font-semibold text-ink">{t("Spielen", "Play")} →</span>
             </div>
