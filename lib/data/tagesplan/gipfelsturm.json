@@ -478,5 +478,25 @@
    "COL",
    "BRA"
   ]
+ },
+ "2026-12-12": {
+  "qs": [
+   "x-mailand-cortina-2026-medaille",
+   "x-frauen-wm-2015-teilnehmer",
+   "x-unabhaengig-1960",
+   "x-frauen-wm-2011-teilnehmer",
+   "kont-Europa+pop>20000000",
+   "sub-Western Europe+top-gdp",
+   "sub-Western Europe+grenze-POL"
+  ],
+  "path": [
+   "NOR",
+   "CHN",
+   "CMR",
+   "CAN",
+   "GBR",
+   "FRA",
+   "DEU"
+  ]
  }
 }
