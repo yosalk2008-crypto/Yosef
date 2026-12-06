@@ -498,5 +498,25 @@
    "FRA",
    "DEU"
   ]
+ },
+ "2026-12-13": {
+  "qs": [
+   "x-basketball-wm-2023",
+   "x-wm-1994-teilnehmer",
+   "x-copa-america-2024-teilnehmer",
+   "kont-Südamerika+urban>80",
+   "grenze-BOL",
+   "sub-South America+top-area",
+   "kont-Südamerika+area>3000000"
+  ],
+  "path": [
+   "AGO",
+   "USA",
+   "CAN",
+   "PER",
+   "CHL",
+   "ARG",
+   "BRA"
+  ]
  }
 }
