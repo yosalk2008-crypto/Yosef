@@ -518,5 +518,25 @@
    "ARG",
    "BRA"
   ]
+ },
+ "2026-12-14": {
+  "qs": [
+   "x-wm-2006-teilnehmer",
+   "x-em-endrunde-gastgeber",
+   "x-f1-weltmeister-herkunft",
+   "sub-Western Europe+net>90",
+   "kont-Europa+top-gdp",
+   "sub-Western Europe+grenze-AUT",
+   "sub-Western Europe+top-rail"
+  ],
+  "path": [
+   "CRI",
+   "ESP",
+   "GBR",
+   "BEL",
+   "FRA",
+   "LIE",
+   "DEU"
+  ]
  }
 }
