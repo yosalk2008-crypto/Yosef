@@ -538,5 +538,25 @@
    "LIE",
    "DEU"
   ]
+ },
+ "2026-12-15": {
+  "qs": [
+   "x-basketball-wm-2019",
+   "x-rugby-wm-teilnehmer",
+   "x-em-2016-teilnehmer",
+   "kont-Europa+area<3e4",
+   "kont-Europa+top-age",
+   "kont-Europa+top-airports",
+   "sub-Eastern Europe+elev>3000"
+  ],
+  "path": [
+   "CHN",
+   "ARG",
+   "FRA",
+   "ALB",
+   "AND",
+   "DEU",
+   "RUS"
+  ]
  }
 }
