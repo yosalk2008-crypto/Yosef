@@ -558,5 +558,25 @@
    "DEU",
    "RUS"
   ]
+ },
+ "2026-12-16": {
+  "qs": [
+   "x-handball-wm-2025-teilnehmer",
+   "x-wm-1998-teilnehmer",
+   "x-frauen-wm-2007-teilnehmer",
+   "sub-South America",
+   "kont-Südamerika+elev>3000",
+   "kont-Südamerika+coast>3000",
+   "kont-Südamerika+net>90"
+  ],
+  "path": [
+   "DNK",
+   "GBR",
+   "CHN",
+   "BRA",
+   "BOL",
+   "ARG",
+   "CHL"
+  ]
  }
 }
