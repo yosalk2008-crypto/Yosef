@@ -578,5 +578,25 @@
    "ARG",
    "CHL"
   ]
+ },
+ "2026-12-17": {
+  "qs": [
+   "x-pyeongchang-2018-medaille",
+   "x-em-2012-teilnehmer",
+   "kont-Europa+binnen",
+   "kont-Europa+grenze-RUS",
+   "grenze-UKR",
+   "sub-Eastern Europe+pop>20000000",
+   "sub-Eastern Europe+grenze-CHN"
+  ],
+  "path": [
+   "NOR",
+   "POL",
+   "AND",
+   "EST",
+   "BLR",
+   "UKR",
+   "RUS"
+  ]
  }
 }
