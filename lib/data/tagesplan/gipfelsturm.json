@@ -598,5 +598,25 @@
    "UKR",
    "RUS"
   ]
+ },
+ "2026-12-18": {
+  "qs": [
+   "kont-Europa+life>80",
+   "x-klub-wm-2025-laender",
+   "x-paris2024-5gold",
+   "kont-Europa+elev>3000",
+   "sub-Central Europe+nachbarn5",
+   "sub-Central Europe+net>90",
+   "sub-Central Europe+elev>3000"
+  ],
+  "path": [
+   "AND",
+   "BRA",
+   "USA",
+   "FRA",
+   "POL",
+   "HUN",
+   "AUT"
+  ]
  }
 }
