@@ -1,6 +1,9 @@
 /** Mounts the "Ist das halal?" quiz into an element on koshertrivia.de/halal. Returns a cleanup function. */
 window.mountHalal = function (app) {
   "use strict";
+
+  // stands in for a missing element: every property and call is a no-op (instead of ?. for old Safari)
+  const NIL = new Proxy(function () {}, { get: () => NIL, apply: () => undefined });
   const EN = window.KT_LANG === "en";
   const T = (de, en) => (EN ? en : de);
   const BASE = EN ? "/en" : "";
@@ -164,7 +167,7 @@ window.mountHalal = function (app) {
       }
       return SC;
     }
-    const tile = Math.round((sc.querySelector(".ly.dunes")?.offsetHeight || 178) * 8); // landscape art is 3200 × 400
+    const tile = Math.round(((sc.querySelector(".ly.dunes") || {}).offsetHeight || 178) * 8); // landscape art is 3200 × 400
     sc.style.setProperty("--tw", tile + "px");
     const layer = (sel, f) => ({ el: sc.querySelector(sel), f });
     const car = sc.querySelector(".kcar");
@@ -175,7 +178,7 @@ window.mountHalal = function (app) {
       lane: sc.querySelector(".lane > i"),
       world: sc.querySelector(".world"),
       spin: car ? [...car.querySelectorAll(".spin")] : [],
-      wheel: (car?.getBoundingClientRect().width || 138) * 0.094 || 12,
+      wheel: ((car && car.getBoundingClientRect().width) || 138) * 0.094 || 12,
       tot: +sc.dataset.total || 1,
       mfill: document.getElementById("mfill"),
       mrun: document.getElementById("mrun"),
@@ -259,12 +262,13 @@ window.mountHalal = function (app) {
   function stall() {
     FX.sound.stall();
     FX.vibrate([50, 40, 50, 40, 80]);
-    document.getElementById("carbox")?.classList.add("stall");
-    document.getElementById("scene")?.classList.add("quake");
+    (document.getElementById("carbox") || NIL).classList.add("stall");
+    (document.getElementById("scene") || NIL).classList.add("quake");
   }
   /** Point above the car in viewport coordinates. */
   const carTop = () => {
-    const r = document.getElementById("carbox")?.getBoundingClientRect();
+    const cb0 = document.getElementById("carbox");
+    const r = cb0 && cb0.getBoundingClientRect();
     return r ? [r.left + r.width / 2, r.top] : [window.innerWidth / 2, 200];
   };
   const mdots = () =>
@@ -347,9 +351,9 @@ window.mountHalal = function (app) {
         </article>
       </section></div>`;
     if (reuse) {
-      document.getElementById("scene")?.replaceWith(reuse);
+      (document.getElementById("scene") || NIL).replaceWith(reuse);
       reuse.classList.remove("quake", "driving", "fast");
-      reuse.querySelector("#carbox")?.classList.remove("stall", "nitro");
+      (reuse.querySelector("#carbox") || NIL).classList.remove("stall", "nitro");
       if (SC) SC.fast = false;
     }
     place(quiz.prev);
@@ -383,7 +387,7 @@ window.mountHalal = function (app) {
         quizView();
       })
     );
-    document.getElementById("next")?.addEventListener("click", () => {
+    (document.getElementById("next") || NIL).addEventListener("click", () => {
       quiz.i++;
       quiz.prev = quiz.km;
       quizView();
@@ -398,7 +402,7 @@ window.mountHalal = function (app) {
           FX.burst(x, y + 20, 10, "spark", { power: 70, size: 7, up: true, colors: ["#34d399", "#ffe27a", "#ffffff"] });
         });
       } else stall();
-      document.getElementById("next")?.focus({ preventScroll: true });
+      (document.getElementById("next") || NIL).focus({ preventScroll: true });
     }
   }
 
@@ -440,7 +444,7 @@ window.mountHalal = function (app) {
         ${review}
       </section></div>`;
     place(from);
-    document.getElementById("share")?.addEventListener("click", () => share(shareText(right, n, km, max, marks)));
+    (document.getElementById("share") || NIL).addEventListener("click", () => share(shareText(right, n, km, max, marks)));
     if (fresh) {
       FX.count(document.getElementById("bignum"), 0, km, 1600);
       driveTo(from, km, 2, () => {
@@ -484,11 +488,11 @@ window.mountHalal = function (app) {
       </div>`,
       true
     );
-    document.getElementById("again")?.addEventListener("click", () => {
+    (document.getElementById("again") || NIL).addEventListener("click", () => {
       newQuiz("free", quiz.cat);
       quizView();
     });
-    document.getElementById("free")?.addEventListener("click", () => {
+    (document.getElementById("free") || NIL).addEventListener("click", () => {
       newQuiz("free");
       quizView();
     });

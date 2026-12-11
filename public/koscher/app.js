@@ -1,6 +1,9 @@
 /** Mounts the "Ist das koscher?" quiz into an element on koshertrivia.de/koscher. Returns a cleanup function. */
 window.mountKosher = function (app) {
   "use strict";
+
+  // stands in for a missing element: every property and call is a no-op (instead of ?. for old Safari)
+  const NIL = new Proxy(function () {}, { get: () => NIL, apply: () => undefined });
   const EN = window.KT_LANG === "en";
   const T = (de, en) => (EN ? en : de);
   const BASE = EN ? "/en" : "";
@@ -252,7 +255,7 @@ window.mountKosher = function (app) {
         quizView();
       })
     );
-    document.getElementById("next")?.addEventListener("click", () => {
+    (document.getElementById("next") || NIL).addEventListener("click", () => {
       quiz.i++;
       quiz.prev = quiz.gold;
       quizView();
@@ -261,7 +264,7 @@ window.mountKosher = function (app) {
     if (picked) {
       if (hit) flyCoins(lvN(q) * 2 + 1, L.n);
       else loseCoin();
-      document.getElementById("next")?.focus({ preventScroll: true });
+      (document.getElementById("next") || NIL).focus({ preventScroll: true });
       return;
     }
     const card = document.getElementById("card");
@@ -333,7 +336,7 @@ window.mountKosher = function (app) {
         FX.sound.coin(landed);
         FX.burst(x1, y1, 5, "spark", { power: 46, size: 6, dur: 520, up: true, gravity: 30 });
         // bounce on the wrapper with the Web Animations API – no forced layout, runs on the compositor
-        document.getElementById("vsack")?.animate(
+        (document.getElementById("vsack") || NIL).animate(
           [{ transform: "scale(1)" }, { transform: "scale(1.14,.88)", offset: 0.4 }, { transform: "scale(1)" }],
           { duration: 340, easing: "cubic-bezier(.3,1.6,.5,1)" }
         );
@@ -341,7 +344,7 @@ window.mountKosher = function (app) {
           settle();
           FX.floatText(x1, b.top, `+${gain}`, "gold");
           FX.count(document.getElementById("goldnum"), quiz.prev, quiz.gold, 520);
-          document.getElementById("vault")?.classList.add("flash");
+          (document.getElementById("vault") || NIL).classList.add("flash");
         }
       };
     }
@@ -407,7 +410,7 @@ window.mountKosher = function (app) {
         </div>
         ${review}
       </section></div>`;
-    document.getElementById("share")?.addEventListener("click", () => share(shareText(right, n, gold, max, marks)));
+    (document.getElementById("share") || NIL).addEventListener("click", () => share(shareText(right, n, gold, max, marks)));
     if (fresh) {
       FX.count(document.getElementById("bignum"), 0, gold, 1400);
       // winner / loser animation (public/fx/outcome.js): won from 60 % of the gold
@@ -451,11 +454,11 @@ window.mountKosher = function (app) {
       </div>`,
       true
     );
-    document.getElementById("again")?.addEventListener("click", () => {
+    (document.getElementById("again") || NIL).addEventListener("click", () => {
       newQuiz("free", quiz.cat);
       quizView();
     });
-    document.getElementById("free")?.addEventListener("click", () => {
+    (document.getElementById("free") || NIL).addEventListener("click", () => {
       newQuiz("free");
       quizView();
     });

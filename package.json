@@ -30,7 +30,15 @@
     "@types/three": "^0.187.0",
     "@types/topojson-client": "^3.1.5",
     "@types/web-push": "^3.6.4",
+    "postcss-preset-env": "^10.6.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
-  }
+  },
+  "browserslist": [
+    "chrome >= 64",
+    "edge >= 79",
+    "firefox >= 67",
+    "safari >= 12",
+    "ios_saf >= 12"
+  ]
 }

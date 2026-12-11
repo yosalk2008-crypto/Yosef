@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Supabase ships modern syntax (?? etc.); compile it down like our own code so iOS 12 can run it
+  transpilePackages: ["@supabase/supabase-js", "@supabase/realtime-js", "@supabase/postgrest-js", "@supabase/auth-js", "@supabase/storage-js", "@supabase/functions-js", "@supabase/phoenix", "iceberg-js"],
   async redirects() {
     // short links for social media; the utm_source shows up in Vercel Analytics (Referrers / UTM)
     const social = (path: string, src: string, to = "/") => ({ source: path, destination: `${to}?utm_source=${src}&utm_medium=social`, permanent: false });
