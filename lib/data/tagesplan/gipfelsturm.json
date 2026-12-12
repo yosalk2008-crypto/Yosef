@@ -618,5 +618,25 @@
    "HUN",
    "AUT"
   ]
+ },
+ "2026-12-19": {
+  "qs": [
+   "x-volleyball-wm-2025-teilnehmer",
+   "x-concacaf-mitglied",
+   "kont-Nordamerika+pop<1e6",
+   "kont-Nordamerika+elev<1000",
+   "kont-Nordamerika+age>40",
+   "kont-Nordamerika+gdppc>30000",
+   "kont-Nordamerika+top-gdp"
+  ],
+  "path": [
+   "PHL",
+   "MEX",
+   "BHS",
+   "ATG",
+   "BRB",
+   "USA",
+   "CAN"
+  ]
  }
 }
