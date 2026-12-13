@@ -638,5 +638,25 @@
    "USA",
    "CAN"
   ]
+ },
+ "2026-12-20": {
+  "qs": [
+   "urban>80",
+   "x-sotschi-2014-medaille",
+   "kont-Europa+cap<500000",
+   "sub-Northern Europe+life>80",
+   "kont-Europa+pop>50000000",
+   "sub-Western Europe+elev>3000",
+   "sub-Western Europe+top-airports"
+  ],
+  "path": [
+   "AND",
+   "NOR",
+   "ALB",
+   "DNK",
+   "FRA",
+   "CHE",
+   "DEU"
+  ]
  }
 }
