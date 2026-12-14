@@ -658,5 +658,25 @@
    "CHE",
    "DEU"
   ]
+ },
+ "2026-12-21": {
+  "qs": [
+   "x-tokio-2020-5medaillen",
+   "x-wm-2002-teilnehmer",
+   "x-frauen-em-2025-teilnehmer",
+   "x-nato-gruender",
+   "sub-Central America+forest>50",
+   "kont-Nordamerika+pop>30000000",
+   "kont-Nordamerika+life>80"
+  ],
+  "path": [
+   "USA",
+   "FRA",
+   "CHE",
+   "BEL",
+   "BLZ",
+   "CAN",
+   "CRI"
+  ]
  }
 }
