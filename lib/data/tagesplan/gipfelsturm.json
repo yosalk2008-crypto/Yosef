@@ -678,5 +678,25 @@
    "CAN",
    "CRI"
   ]
+ },
+ "2026-12-22": {
+  "qs": [
+   "x-leichtathletik-wm-2025-medaille",
+   "x-afrika-cup-2023-teilnehmer",
+   "kont-Afrika+pop>20000000",
+   "sub-Western Africa+gdppc<2000",
+   "kont-Afrika+pop>50000000",
+   "sub-Southern Africa+grenze-MOZ",
+   "sub-Southern Africa+pop>50000000"
+  ],
+  "path": [
+   "USA",
+   "CIV",
+   "DZA",
+   "BEN",
+   "EGY",
+   "SWZ",
+   "ZAF"
+  ]
  }
 }
