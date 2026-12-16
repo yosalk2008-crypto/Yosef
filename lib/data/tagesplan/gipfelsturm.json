@@ -698,5 +698,25 @@
    "SWZ",
    "ZAF"
   ]
+ },
+ "2026-12-23": {
+  "qs": [
+   "x-volleyball-wm-2025-frauen",
+   "x-vancouver-2010-medaille",
+   "x-em-2000-teilnehmer",
+   "x-frauen-em-2022-teilnehmer",
+   "sub-Southern Europe+top-age",
+   "sub-Southern Europe+pop>20000000",
+   "sub-Southern Europe+nachbarn5"
+  ],
+  "path": [
+   "THA",
+   "CAN",
+   "BEL",
+   "GBR",
+   "AND",
+   "ESP",
+   "ITA"
+  ]
  }
 }
