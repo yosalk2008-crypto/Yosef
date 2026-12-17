@@ -718,5 +718,25 @@
    "ESP",
    "ITA"
   ]
+ },
+ "2026-12-24": {
+  "qs": [
+   "x-rio-2016-gold",
+   "x-afc-mitglied",
+   "x-turin-2006-medaille",
+   "grenze-AFG",
+   "kont-Asien+top-coast",
+   "sub-South-Eastern Asia+top-coast",
+   "sub-South-Eastern Asia+area>1000000"
+  ],
+  "path": [
+   "USA",
+   "AFG",
+   "DEU",
+   "IRN",
+   "CHN",
+   "PHL",
+   "IDN"
+  ]
  }
 }
