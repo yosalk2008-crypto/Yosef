@@ -738,5 +738,25 @@
    "PHL",
    "IDN"
   ]
+ },
+ "2026-12-25": {
+  "qs": [
+   "x-leichtathletik-wm-2022-medaille",
+   "x-handball-wm-2023-teilnehmer",
+   "x-copa-america-2019",
+   "kont-Südamerika+area>500000",
+   "sub-South America+forest>50",
+   "sub-South America+pop>50000000",
+   "sub-South America+top-gdp"
+  ],
+  "path": [
+   "USA",
+   "ESP",
+   "BOL",
+   "ARG",
+   "GUY",
+   "COL",
+   "BRA"
+  ]
  }
 }
