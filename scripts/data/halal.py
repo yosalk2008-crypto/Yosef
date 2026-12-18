@@ -479,6 +479,16 @@ Q = [
 ("Alltag", "Den Quran mit schöner Stimme rezitieren", "halal", "Der Prophet ﷺ sagte zu Abu Musa: Dir wurde eine der schönen Stimmen der Familie Dawuds gegeben. Er sagte auch, Allah höre nichts lieber als einen Propheten, der den Quran mit schöner Stimme vorträgt.", [], [5048], [793], 2, "2026-12-17"),
 ("Gebet & Fasten", "Das Gebet mit dem Friedensgruß (Salam) nach rechts und nach links beenden", "halal", "Sa'd berichtete, dass der Prophet ﷺ am Ende des Gebets den Salam nach rechts und nach links sprach, so weit, dass man das Weiße seiner Wange sah. So beenden Muslime bis heute jedes Gebet.", [], [], [582], 1, "2026-12-17"),
 ("Gebet & Fasten", "Jeden zweiten Tag freiwillig fasten, so wie der Prophet Dawud", "halal", "Der Prophet ﷺ sagte zu Abdullah ibn Amr: Das bei Allah beliebteste Fasten ist das Fasten Dawuds, er fastete einen Tag und aß am nächsten. Mehr freiwilliges Fasten als das empfahl er nicht, und an den Festtagen wird ohnehin nicht gefastet.", [], [3420], [1159], 3, "2026-12-17"),
+("Essen", "Putenfleisch (Truthahn) vom halal Metzger essen", "halal", "Pute ist ein erlaubter Vogel und wird wie Hühnchen halal geschlachtet. Der Quran sagt: Erlaubt sind euch die guten Dinge.", ["5:4"], [], [], 1, "2026-12-18"),
+("Essen", "Tharid (Brot, in Fleischbrühe eingeweicht) essen", "halal", "Der Prophet ﷺ verglich den Vorzug von Aischa gegenüber anderen Frauen mit dem Vorzug von Tharid gegenüber anderem Essen. Tharid galt damals also als besonders gutes Gericht.", [], [5419], [], 2, "2026-12-18"),
+("Essen", "Milch mit etwas Wasser verdünnt trinken", "halal", "Anas berichtet, dass er Schafsmilch mit Brunnenwasser mischte und sie dem Propheten ﷺ reichte, der davon trank. Verdünnte Milch zu trinken ist also völlig in Ordnung.", [], [5612], [], 2, "2026-12-18"),
+("Miteinander", "Einem Freund einen erfundenen Hadith erzählen, damit er dir glaubt", "haram", "Der Prophet ﷺ sagte: Wer absichtlich eine Lüge über mich verbreitet, soll seinen Platz im Höllenfeuer einnehmen. Etwas als Aussage des Propheten auszugeben, das er nie gesagt hat, ist deshalb eine schwere Sünde.", [], [110], [], 2, "2026-12-18"),
+("Miteinander", "Einem Mitschüler ins Gesicht schmeicheln und hinter seinem Rücken ganz anders über ihn reden", "haram", "Der Prophet ﷺ sagte: Zu den schlimmsten Menschen gehört der Doppelgesichtige, der den einen mit einem Gesicht begegnet und den anderen mit einem anderen.", [], [6058], [2526], 1, "2026-12-18"),
+("Miteinander", "Als Klassensprecher sich ehrlich um die Anliegen aller Mitschüler kümmern", "halal", "Der Prophet ﷺ sagte: Jeder von euch ist ein Hüter und für das verantwortlich, was ihm anvertraut ist. Wer eine Aufgabe für andere übernimmt, soll sie gewissenhaft erfüllen.", [], [2554], [], 1, "2026-12-18"),
+("Geld", "Im Supermarkt Lebensmittel aufkaufen und horten, um sie bei Knappheit teurer weiterzuverkaufen", "haram", "Der Prophet ﷺ sagte: Nur ein Sünder hortet Waren. Gemeint ist, Dinge zurückzuhalten, die die Leute brauchen, um mit dem Mangel mehr Geld zu verdienen.", [], [], [1605], 2, "2026-12-18"),
+("Alltag", "Mehrmals am Tag „Astaghfirullah“ (Ich bitte Allah um Vergebung) sagen", "halal", "Der Prophet ﷺ sagte, dass er Allah mehr als siebzigmal am Tag um Vergebung bitte, in einer Überlieferung bei Muslim sogar hundertmal. Das ist eine einfache, sehr empfohlene Gewohnheit.", [], [6307], [2702], 1, "2026-12-18"),
+("Gebet & Fasten", "Beim Beten draußen einen Gegenstand als Abgrenzung (Sutra) vor sich legen", "halal", "Der Prophet ﷺ sagte: Wenn einer von euch etwas wie die Rückenlehne eines Sattels vor sich stellt, soll er beten und sich nicht darum kümmern, wer dahinter vorbeigeht. Eine Sutra ist Sunna.", [], [], [499], 3, "2026-12-18"),
+("Gebet & Fasten", "Kurz vor Ramadan ein oder zwei Tage freiwillig fasten", "kommt", "Der Prophet ﷺ sagte: Keiner soll einen oder zwei Tage vor Ramadan fasten, außer jemand, der an diesem Tag ohnehin gewohnheitsmäßig fastet. Wer zum Beispiel immer montags fastet, darf das also; nur „vorsorglich“ zu fasten ist nicht erlaubt.", [], [1914], [1082], 3, "2026-12-18"),
 ]
 # keyword checks for each cited hadith (lower-case regex against the English text)
 # Schwierigkeit (1 leicht, 2 mittel, 3 schwer) und Datum der Tagesfragen je Frage.
@@ -651,6 +661,8 @@ CHK["B"].update({1495:"barira", 2989:"good word", 1423:"left hand", 3303:"rooste
 CHK["M"].update({1074:"barira", 1009:"good word", 1031:"conceals it", 2729:"cock", 793:"sweet", 582:"taslim", 1159:"david"})
 CHK["M"].update({1320:"stand", 1600:"best", 49:"hand", 2139:"jamila", 2711:"life after", 525:"ka'ba", 700:"camel"})
 
+CHK["B"].update({5419:"tharid", 5612:"milk with water", 110:"lie against me", 6058:"double faced", 2554:"guardian", 6307:"seventy times", 1914:"before the month of ramadan"})
+CHK["M"].update({2526:"double face", 1605:"hoard", 2702:"hundred times", 499:"saddle", 1082:"ahead of ramadan"})
 idx = json.load(open("/home/claude/data/hadith/idx.json"))
 TXT = {"B": dict(idx["B"]), "M": dict(idx["M"])}
 bad = 0
