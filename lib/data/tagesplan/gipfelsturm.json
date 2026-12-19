@@ -758,5 +758,25 @@
    "COL",
    "BRA"
   ]
+ },
+ "2026-12-26": {
+  "qs": [
+   "x-osze",
+   "x-handball-wm-2021-teilnehmer",
+   "top-forest",
+   "kont-Ozeanien",
+   "area>3000000",
+   "sub-Eastern Europe+grenze-POL",
+   "sub-Eastern Europe+cap>5e6"
+  ],
+  "path": [
+   "ALB",
+   "DNK",
+   "FSM",
+   "FJI",
+   "AUS",
+   "BLR",
+   "RUS"
+  ]
  }
 }
