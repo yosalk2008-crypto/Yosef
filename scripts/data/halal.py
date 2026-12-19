@@ -489,6 +489,16 @@ Q = [
 ("Alltag", "Mehrmals am Tag „Astaghfirullah“ (Ich bitte Allah um Vergebung) sagen", "halal", "Der Prophet ﷺ sagte, dass er Allah mehr als siebzigmal am Tag um Vergebung bitte, in einer Überlieferung bei Muslim sogar hundertmal. Das ist eine einfache, sehr empfohlene Gewohnheit.", [], [6307], [2702], 1, "2026-12-18"),
 ("Gebet & Fasten", "Beim Beten draußen einen Gegenstand als Abgrenzung (Sutra) vor sich legen", "halal", "Der Prophet ﷺ sagte: Wenn einer von euch etwas wie die Rückenlehne eines Sattels vor sich stellt, soll er beten und sich nicht darum kümmern, wer dahinter vorbeigeht. Eine Sutra ist Sunna.", [], [], [499], 3, "2026-12-18"),
 ("Gebet & Fasten", "Kurz vor Ramadan ein oder zwei Tage freiwillig fasten", "kommt", "Der Prophet ﷺ sagte: Keiner soll einen oder zwei Tage vor Ramadan fasten, außer jemand, der an diesem Tag ohnehin gewohnheitsmäßig fastet. Wer zum Beispiel immer montags fastet, darf das also; nur „vorsorglich“ zu fasten ist nicht erlaubt.", [], [1914], [1082], 3, "2026-12-18"),
+("Essen", "Aal essen", "halal", "Der Quran erlaubt die Tiere des Meeres und ihre Speise. Der Aal ist ein Fisch und gilt deshalb bei allen sunnitischen Rechtsschulen als halal, auch bei den Hanafiten, die aus dem Wasser nur Fische erlauben.", ["5:96"], [], [], 2, "2026-12-19"),
+("Essen", "Mehlwürmer als Snack essen", "kommt", "Der Quran verbietet „das Schlechte“ (al-Khaba'ith). Die meisten Gelehrten zählen Insekten außer Heuschrecken dazu und halten sie für haram; die Malikiten erlauben essbare Insekten, wenn sie absichtlich getötet wurden.", ["7:157"], [], [], 3, "2026-12-19"),
+("Essen", "Brot aus ungesiebtem Gerstenmehl essen", "halal", "Sahl ibn Sa'd berichtete, dass der Prophet ﷺ sein Leben lang kein weißes Mehl gesehen hat. Die Leute mahlten Gerste und pusteten nur die Spelzen weg, um daraus Brot zu backen.", [], [5413], [], 1, "2026-12-19"),
+("Miteinander", "Einem jüngeren Schüler auf dem Heimweg sein Handy abnehmen (abziehen)", "haram", "Der Prophet ﷺ sagte: Wer vor den Augen der Leute raubt, ist in dem Moment, in dem er es tut, kein Gläubiger. Jemandem mit Druck oder Gewalt etwas wegzunehmen, ist eine schwere Sünde.", [], [2475], [57], 1, "2026-12-19"),
+("Geld", "Mit geklautem Geld etwas spenden", "haram", "Der Prophet ﷺ sagte: Allah ist gut und nimmt nur Gutes an. Eine Spende aus gestohlenem Geld wird nicht angenommen; das Geld muss dem Besitzer zurückgegeben werden.", [], [1410], [1015], 2, "2026-12-19"),
+("Gebet & Fasten", "In der Moschee laut herumfragen, wer das eigene verlorene Handy gefunden hat", "makruh", "Der Prophet ﷺ sagte: Wer jemanden in der Moschee laut nach etwas Verlorenem rufen hört, soll sagen: „Möge Allah es dir nicht zurückgeben“, denn Moscheen wurden nicht dafür gebaut. Besser fragt man draußen vor der Tür nach.", [], [], [568], 3, "2026-12-19"),
+("Alltag", "Dem Nachbarn erlauben, einen Balken an der eigenen Hauswand zu befestigen", "halal", "Der Prophet ﷺ sagte: Keiner soll seinem Nachbarn verwehren, einen Holzbalken an seiner Wand zu befestigen. Solange es der Wand nicht schadet, ist es eine gute Nachbarschaftshilfe.", [], [2463], [1609], 3, "2026-12-19"),
+("Geld", "Einem bedürftigen Verwandten freiwillig Geld spenden (Sadaqa)", "halal", "Zainab, die Frau von Abdullah ibn Mas'ud, fragte den Propheten ﷺ, ob sie ihre Spende ihrem Mann und den Waisen in ihrer Obhut geben darf. Er sagte, sie bekomme dafür doppelten Lohn: für die Verwandtschaft und für die Spende.", [], [1466], [1000], 2, "2026-12-19"),
+("Gebet & Fasten", "Am Opferfest (Eid al-Adha) ein Schaf opfern", "halal", "Der Prophet ﷺ opferte am Opferfest zwei gehörnte Widder mit eigener Hand und sagte dabei „Bismillah“ und „Allahu Akbar“. Die meisten Gelehrten sehen das Opfer als stark empfohlene Sunna für jeden, der es sich leisten kann.", [], [5558], [1966], 1, "2026-12-19"),
+("Gebet & Fasten", "Zu Hause regelmäßig die Sure al-Baqara lesen", "halal", "Der Prophet ﷺ sagte: Macht eure Häuser nicht zu Friedhöfen. Der Satan flieht aus dem Haus, in dem die Sure al-Baqara gelesen wird.", [], [], [780], 2, "2026-12-19"),
 ]
 # keyword checks for each cited hadith (lower-case regex against the English text)
 # Schwierigkeit (1 leicht, 2 mittel, 3 schwer) und Datum der Tagesfragen je Frage.
@@ -663,6 +673,8 @@ CHK["M"].update({1320:"stand", 1600:"best", 49:"hand", 2139:"jamila", 2711:"life
 
 CHK["B"].update({5419:"tharid", 5612:"milk with water", 110:"lie against me", 6058:"double faced", 2554:"guardian", 6307:"seventy times", 1914:"before the month of ramadan"})
 CHK["M"].update({2526:"double face", 1605:"hoard", 2702:"hundred times", 499:"saddle", 1082:"ahead of ramadan"})
+CHK["B"].update({5413:"white flour", 2475:"robber", 1410:"honestly earned", 2463:"peg", 1466:"zainab", 5558:"two rams"})
+CHK["M"].update({57:"plunder", 1015:"accepts only that which is good", 568:"lost", 1609:"beam", 1000:"zainab", 1966:"rams", 780:"baqara"})
 idx = json.load(open("/home/claude/data/hadith/idx.json"))
 TXT = {"B": dict(idx["B"]), "M": dict(idx["M"])}
 bad = 0
