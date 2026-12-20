@@ -778,5 +778,25 @@
    "BLR",
    "RUS"
   ]
+ },
+ "2026-12-27": {
+  "qs": [
+   "x-london-2012-gold",
+   "kont-Afrika+gdppc<2000",
+   "kont-Afrika+pop>30000000",
+   "x-afrika-cup-sieger",
+   "sub-Eastern Africa+nachbarn5",
+   "sub-Eastern Africa+cap>5e6",
+   "sub-Eastern Africa+pop>100000000"
+  ],
+  "path": [
+   "USA",
+   "BEN",
+   "DZA",
+   "EGY",
+   "MOZ",
+   "KEN",
+   "ETH"
+  ]
  }
 }
