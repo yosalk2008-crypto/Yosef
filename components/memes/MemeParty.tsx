@@ -24,7 +24,7 @@ const RESULT_SECS = 9;
 const MAX_LEN = 90;
 
 type Mode = "normal" | "themen" | "gleich" | "entspannt";
-type Cfg = { rounds: number; secs: number; mode: Mode; pub: boolean };
+type Cfg = { rounds: number; secs: number; mode: Mode; pub: boolean; solo?: boolean };
 type Player = { name: string; score: number; at: number };
 type Sub = { tpl: string; lines: string[] };
 type Best = { author: string; name: string; tpl: string; lines: string[]; pts: number; round: number };
@@ -110,12 +110,12 @@ function Start({ initial }: { initial: string }) {
   useEffect(() => setName(storedName()), []);
   const problem = name.trim() ? nameProblem(name, lang) : t("Gib zuerst deinen Namen ein.", "Enter your name first.");
 
-  const create = () => {
+  const create = (solo = false) => {
     if (problem) return setErr(problem);
     storeName(name.trim());
     const c = newMemeCode();
     try {
-      sessionStorage.setItem(`kt:meme:new:${c}`, JSON.stringify(cfg));
+      sessionStorage.setItem(`kt:meme:new:${c}`, JSON.stringify(solo ? { ...cfg, pub: false, solo: true } : cfg));
     } catch {}
     router.push(localHref(lang, `/memes?code=${c}`));
   };
@@ -182,8 +182,11 @@ function Start({ initial }: { initial: string }) {
             <input type="checkbox" className="h-5 w-5 accent-ink" checked={cfg.pub} onChange={(e) => setCfg({ ...cfg, pub: e.target.checked })} />
             {t("In „Offene Server“ zeigen, damit andere beitreten können", "Show in “Open servers” so others can join")}
           </label>
-          <button type="button" className="btn-primary mt-5" onClick={create}>
+          <button type="button" className="btn-primary mt-5" onClick={() => create()}>
             {t("Spiel erstellen", "Create game")}
+          </button>
+          <button type="button" className="mt-3 text-[15px] font-semibold text-muted underline" onClick={() => create(true)}>
+            {t("Erst mal alleine ausprobieren", "Try it alone first")}
           </button>
         </div>
         <div className="card flex flex-col p-5">
@@ -320,7 +323,7 @@ function Room({ code }: { code: string }) {
     const s = stRef.current;
     if (!s || s.host !== me || s.phase !== "vote") return;
     const author = s.order[s.idx];
-    if (payload.author !== author || payload.id === author || !s.players[payload.id]) return;
+    if (payload.author !== author || (payload.id === author && !s.cfg.solo) || !s.players[payload.id]) return;
     const val = Math.max(0, Math.min(3, Math.round(payload.val)));
     if ((s.votes[author] || {})[payload.id] === val) return;
     commit((x) => ({ votes: { ...x.votes, [author]: { ...(x.votes[author] || {}), [payload.id]: val } } }));
@@ -476,7 +479,7 @@ function Room({ code }: { code: string }) {
       if (!allDone) wait += 1500;
     } else if (st.phase === "vote") {
       const author = st.order[st.idx];
-      const voters = active.filter((id) => id !== author);
+      const voters = st.cfg.solo ? active : active.filter((id) => id !== author);
       const allVoted = voters.length > 0 && voters.every((id) => (st.votes[author] || {})[id] !== undefined);
       if (allVoted) wait = Math.min(wait, 1500);
       step = () =>
@@ -489,7 +492,7 @@ function Room({ code }: { code: string }) {
       step = () =>
         commit((s) => {
           if (s.phase !== "results" || s.round !== st.round) return null;
-          if (s.round >= s.cfg.rounds || Object.keys(s.players).filter((id) => membersRef.current[id]).length < 2) return { phase: "end", ends: 0 };
+          if (s.round >= s.cfg.rounds || Object.keys(s.players).filter((id) => membersRef.current[id]).length < (s.cfg.solo ? 1 : 2)) return { phase: "end", ends: 0 };
           return startRound(s, s.round + 1);
         });
     }
@@ -632,7 +635,8 @@ function Lobby({ st, me, members, isHost, commit, startRound }: { st: MState; me
   const t = useT();
   const [copied, setCopied] = useState(false);
   const list = Object.entries(st.players).filter(([id]) => members[id]);
-  const enough = list.length >= MIN_PLAYERS;
+  const need = st.cfg.solo ? 1 : MIN_PLAYERS;
+  const enough = list.length >= need;
   const mode = MODES.find((m) => m.id === st.cfg.mode)!;
   const link = typeof window !== "undefined" ? `${location.origin}${location.pathname}?code=${st.code}` : "";
   const copy = () => {
@@ -692,7 +696,7 @@ function Lobby({ st, me, members, isHost, commit, startRound }: { st: MState; me
               {id === me && <span className="ml-auto text-[13px] text-muted">{t("du", "you")}</span>}
             </li>
           ))}
-          {Array.from({ length: Math.max(0, MIN_PLAYERS - list.length) }, (_, i) => (
+          {Array.from({ length: Math.max(0, need - list.length) }, (_, i) => (
             <li key={`e${i}`} className="rounded-2xl border-[3px] border-dashed border-[#d9d2c5] px-3 py-2 text-muted">{t("wartet …", "waiting …")}</li>
           ))}
         </ul>
@@ -702,7 +706,7 @@ function Lobby({ st, me, members, isHost, commit, startRound }: { st: MState; me
               <button type="button" className="btn-primary w-full" disabled={!enough} onClick={() => commit((s) => ({ ...startRound(s, 1), players: Object.fromEntries(Object.entries(s.players).map(([id, p]) => [id, { ...p, score: 0 }])), best: [] }))}>
                 {t("Spiel starten", "Start game")}
               </button>
-              {!enough && <p className="mt-2 text-center text-[15px] font-semibold text-muted">{t(`Noch ${MIN_PLAYERS - list.length} Spieler, dann geht’s los.`, `${MIN_PLAYERS - list.length} more player(s) needed.`)}</p>}
+              {!enough && <p className="mt-2 text-center text-[15px] font-semibold text-muted">{t(`Noch ${need - list.length} Spieler, dann geht’s los.`, `${need - list.length} more player(s) needed.`)}</p>}
             </>
           ) : (
             <p className="text-center font-semibold text-muted">{t("Der Admin startet das Spiel.", "The admin starts the game.")}</p>
@@ -853,7 +857,7 @@ function Vote({ st, me, left, relay, members }: { st: MState; me: string; left: 
   const [picked, setPicked] = useState<number | undefined>(undefined);
   useEffect(() => setPicked(undefined), [author]);
   const shown = myVote ?? picked;
-  const voters = Object.keys(st.players).filter((id) => members[id] && id !== author);
+  const voters = Object.keys(st.players).filter((id) => members[id] && (st.cfg.solo || id !== author));
   const count = Object.keys(st.votes[author] || {}).length;
   const vote = (v: number) => {
     setPicked(v);
@@ -861,7 +865,7 @@ function Vote({ st, me, left, relay, members }: { st: MState; me: string; left: 
   };
   // resend if the host has not counted it yet (lost message or new host)
   useEffect(() => {
-    if (picked === undefined || myVote !== undefined || mine) return;
+    if (picked === undefined || myVote !== undefined || (mine && !st.cfg.solo)) return;
     const id = setTimeout(() => relay("vote", { id: me, author, val: picked }), 1500);
     return () => clearTimeout(id);
   });
@@ -875,7 +879,7 @@ function Vote({ st, me, left, relay, members }: { st: MState; me: string; left: 
       <div key={author} className="mx-auto mt-2 max-w-lg animate-[meme-in_.35s_ease-out]">
         <MemeView tpl={sub.tpl} lines={sub.lines} />
       </div>
-      {mine ? (
+      {mine && !st.cfg.solo ? (
         <p className="mt-5 text-center font-display text-xl font-semibold">{t("Das ist dein Meme! Mal sehen, was die anderen sagen …", "That’s your meme! Let’s see what the others think …")}</p>
       ) : !st.players[me] ? (
         <p className="mt-5 text-center font-semibold text-muted">{t("Du schaust zu.", "You’re watching.")}</p>
