@@ -798,5 +798,25 @@
    "KEN",
    "ETH"
   ]
+ },
+ "2026-12-28": {
+  "qs": [
+   "kont-Afrika",
+   "x-commonwealth-games-2022-medaille",
+   "x-sadc",
+   "top-birth",
+   "sub-Eastern Africa+urban<40",
+   "grenze-MOZ",
+   "sub-Southern Africa+nachbarn5"
+  ],
+  "path": [
+   "EGY",
+   "AUS",
+   "AGO",
+   "SOM",
+   "ETH",
+   "MWI",
+   "ZAF"
+  ]
  }
 }
