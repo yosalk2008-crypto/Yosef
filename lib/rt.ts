@@ -10,8 +10,8 @@ export function realtime() {
 }
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-/** Room codes never start with S: codes starting with S are chess games (/schach). */
-const FIRST = ALPHABET.replace("S", "");
+/** Room codes never start with S or M: S codes are chess games (/schach), M codes meme rooms (/memes). */
+const FIRST = ALPHABET.replace("S", "").replace("M", "");
 export function newCode() {
   let s = "";
   const r = crypto.getRandomValues(new Uint32Array(5));
@@ -23,6 +23,11 @@ export function newChessCode() {
   for (const x of crypto.getRandomValues(new Uint32Array(4))) s += ALPHABET[x % ALPHABET.length];
   return s;
 }
+export function newMemeCode() {
+  let s = "M";
+  for (const x of crypto.getRandomValues(new Uint32Array(4))) s += ALPHABET[x % ALPHABET.length];
+  return s;
+}
 export const cleanCode = (s: string) =>
   s
     .toUpperCase()
@@ -30,6 +35,7 @@ export const cleanCode = (s: string) =>
     .slice(0, 5);
 export const validCode = (s: string) => /^[A-HJ-NP-Z2-9]{5}$/.test(s);
 export const isChessCode = (s: string) => validCode(s) && s[0] === "S";
+export const isMemeCode = (s: string) => validCode(s) && s[0] === "M";
 
 /** One id per browser tab, so a refresh keeps you in the room (and two tabs are two players). */
 export function tabId() {

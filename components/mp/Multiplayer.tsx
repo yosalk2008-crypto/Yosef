@@ -30,6 +30,7 @@ import {
   tiefgangQ,
   validCode,
   isChessCode,
+  isMemeCode,
   type AnswerMsg,
   type GameId,
   type HostSave,
@@ -56,7 +57,7 @@ import { ansName, qHint, qText } from "@/lib/tiefgang-i18n";
 
 type Member = { name: string; host: boolean; at: number };
 /** Chess games (/schach) wait for an opponent in the same lobby, with game "schach". */
-type LobbyEntry = { code: string; title: string; game: GameId | "schach"; players: number; phase: Phase };
+type LobbyEntry = { code: string; title: string; game: GameId | "schach" | "meme"; players: number; phase: Phase | "playing" };
 
 const NAME_KEY = "geografik:mpname";
 function storedName() {
@@ -94,11 +95,12 @@ export function Multiplayer() {
   // chess codes (S…) belong to /schach
   useEffect(() => {
     if (isChessCode(urlCode)) router.replace(localHref(lang, `/schach?code=${urlCode}`));
+    else if (isMemeCode(urlCode)) router.replace(localHref(lang, `/memes?code=${urlCode}`));
   }, [urlCode, lang, router]);
 
   // coming back after a refresh: rejoin straight away (as admin if this tab created the room)
   useEffect(() => {
-    if (!me || joined || !validCode(urlCode) || isChessCode(urlCode)) return;
+    if (!me || joined || !validCode(urlCode) || isChessCode(urlCode) || isMemeCode(urlCode)) return;
     const saved = loadHost(urlCode);
     const n = storedName();
     if (saved && n) setJoined({ code: urlCode, host: true });
@@ -147,6 +149,10 @@ function Start({ name, setName, initialCode, onEnter }: { name: string; setName:
     if (!host && isChessCode(c)) {
       storeName(name.trim());
       return router.push(localHref(lang, `/schach?code=${c}`));
+    }
+    if (!host && isMemeCode(c)) {
+      storeName(name.trim());
+      return router.push(localHref(lang, `/memes?code=${c}`));
     }
     onEnter(c, host, duel, game);
   };
@@ -290,7 +296,7 @@ function OpenServers({ onJoin }: { onJoin: (code: string) => void }) {
       const raw = c.presenceState<LobbyEntry>();
       const seen = new Map<string, LobbyEntry>();
       for (const k in raw) for (const e of raw[k]) if (e.code && !seen.has(e.code)) seen.set(e.code, e);
-      const open = (p: Phase) => p === "lobby" || p === "countdown";
+      const open = (p: LobbyEntry["phase"]) => p === "lobby" || p === "countdown";
       setList([...seen.values()].sort((a, b) => Number(!open(a.phase)) - Number(!open(b.phase)) || b.players - a.players));
     });
     c.subscribe((s) => s === "SUBSCRIBED" && setList((l) => l ?? []));
@@ -313,10 +319,12 @@ function OpenServers({ onJoin }: { onJoin: (code: string) => void }) {
           {list.map((e) => (
             <li key={e.code} className="flex items-center gap-3 rounded-2xl bg-paper px-4 py-3">
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-display text-lg font-semibold">{e.game === "schach" ? t(`Schach mit ${e.title}`, `Chess with ${e.title}`) : serverName(e.title, lang)}</span>
+                <span className="block truncate font-display text-lg font-semibold">{e.game === "schach" ? t(`Schach mit ${e.title}`, `Chess with ${e.title}`) : e.game === "meme" ? t(`Meme-Schmiede bei ${e.title}`, `Meme Forge with ${e.title}`) : serverName(e.title, lang)}</span>
                 <span className="block text-[15px] text-muted">
                   {e.game === "schach"
                     ? t("Schach 1v1 · wartet auf einen Gegner", "Chess 1v1 · waiting for an opponent")
+                    : e.game === "meme"
+                    ? `${t("Meme-Partyspiel", "Meme party game")} · ${e.players} ${t("Spieler", e.players === 1 ? "player" : "players")} · ${e.phase === "lobby" ? t("wartet auf den Start", "waiting to start") : t("Spiel läuft", "game in progress")}`
                     : `${gameTitle(e.game, lang)} · ${e.players} ${e.players === 1 ? t("Spieler", "player") : t("Spieler", "players")} · ${e.phase === "lobby" ? t("wartet auf den Start", "waiting to start") : e.phase === "countdown" ? t("startet gleich", "starting now") : t("Spiel läuft", "game in progress")}`}
                 </span>
               </span>

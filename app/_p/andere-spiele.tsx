@@ -8,10 +8,10 @@ import { ROCKET_FOOTBALL_ENABLED } from "@/lib/turboball/flag";
 export const meta = (lang: Lang): Metadata => {
   const t = tr(lang);
   return {
-    title: ROCKET_FOOTBALL_ENABLED ? t("Andere Spiele – Schach, Auto-Fußball und Kart-Rennen online", "Other games – chess, car soccer and kart racing online") : t("Andere Spiele – Schach und Kart-Rennen online", "Other games – chess and kart racing online"),
+    title: ROCKET_FOOTBALL_ENABLED ? t("Andere Spiele – Schach, Meme-Partyspiel, Auto-Fußball und Kart-Rennen", "Other games – chess, meme party game, car soccer and kart racing") : t("Andere Spiele – Schach, Meme-Partyspiel und Kart-Rennen online", "Other games – chess, meme party game and kart racing online"),
     description: ROCKET_FOOTBALL_ENABLED
-      ? t("Schach, Cart Race (Kart-Rennen mit Items) und Rocket Football (Auto-Fußball) im Browser, gegen Bots oder online mit Freunden.", "Chess, Cart Race (kart racing with items) and Rocket Football (car soccer) in your browser, against bots or online with friends.")
-      : t("Schach und Cart Race (Kart-Rennen mit Items) im Browser, gegen Bots oder online mit Freunden.", "Chess and Cart Race (kart racing with items) in your browser, against bots or online with friends."),
+      ? t("Schach, die Meme-Schmiede (Meme-Partyspiel), Cart Race (Kart-Rennen mit Items) und Rocket Football (Auto-Fußball) im Browser, gegen Bots oder online mit Freunden.", "Chess, Meme Forge (meme party game), Cart Race (kart racing with items) and Rocket Football (car soccer) in your browser, against bots or online with friends.")
+      : t("Schach, die Meme-Schmiede (Meme-Partyspiel) und Cart Race (Kart-Rennen mit Items) im Browser, gegen Bots oder online mit Freunden.", "Chess, Meme Forge (meme party game) and Cart Race (kart racing with items) in your browser, against bots or online with friends."),
   };
 };
 
@@ -42,6 +42,34 @@ const ALL_GAMES: { href: string; title: string; titleEn?: string; de: string; en
           <path d="M22.5 23.3c-2-3.4-2.4-6.4 0-8.6 2.4 2.2 2 5.2 0 8.6z" />
           <rect x="10" y="33.5" width="25" height="5.5" rx="2.2" />
         </g>
+      </svg>
+    ),
+  },
+  {
+    href: "/memes",
+    title: "Meme-Schmiede",
+    titleEn: "Meme Forge",
+    de: "Das Party-Spiel: Jeder bekommt eine Meme-Vorlage und schreibt den lustigsten Text. Dann bewertet ihr euch gegenseitig. 3 bis 12 Spieler.",
+    en: "The party game: everyone gets a meme template and writes the funniest caption. Then you rate each other. 3 to 12 players.",
+    tagDe: "Party-Spiel", tagEn: "Party game",
+    bg: "linear-gradient(135deg, #b07cf0 0%, #ff6fa1 55%, #ffb547 100%)", edge: "#5b2a7a",
+    art: (
+      <svg viewBox="0 0 160 100" className="h-full w-full" aria-hidden>
+        <g transform="rotate(-6 60 55)">
+          <rect x="22" y="14" width="76" height="76" rx="6" fill="#fffdf8" stroke="#2c2a35" strokeWidth="3" />
+          <rect x="28" y="20" width="64" height="18" rx="3" fill="#ffe8a3" />
+          <path d="M33 29h20M57 29h28" stroke="#2c2a35" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="60" cy="62" r="15" fill="#ffd9b8" stroke="#2c2a35" strokeWidth="3" />
+          <circle cx="55" cy="59" r="2.2" fill="#2c2a35" /><circle cx="65" cy="59" r="2.2" fill="#2c2a35" />
+          <path d="M53 66q7 7 14 0" fill="none" stroke="#2c2a35" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M30 84h60" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+          <path d="M30 84h60" stroke="#2c2a35" strokeWidth="1.6" strokeLinecap="round" />
+        </g>
+        <g transform="rotate(8 122 52)">
+          <rect x="98" y="24" width="50" height="56" rx="6" fill="#fffdf8" stroke="#2c2a35" strokeWidth="3" />
+          <text x="123" y="62" textAnchor="middle" fontSize="28">😂</text>
+        </g>
+        <text x="136" y="24" fontSize="18">🔥</text>
       </svg>
     ),
   },

@@ -271,7 +271,7 @@ export function rareAnswers(key: string, k = 3) {
 
 // ---------- connection (in lib/rt.ts, so /schach can use it without the quiz data) ----------
 
-export { realtime, newCode, newChessCode, cleanCode, validCode, isChessCode, tabId } from "./rt";
+export { realtime, newCode, newChessCode, cleanCode, validCode, isChessCode, isMemeCode, tabId } from "./rt";
 
 export type HostSave = { st: RoomState; qs: HostQ[]; answers: Record<string, PAns | null> };
 export function loadHost(code: string): HostSave | null {
