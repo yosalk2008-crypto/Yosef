@@ -818,5 +818,25 @@
    "MWI",
    "ZAF"
   ]
+ },
+ "2026-12-29": {
+  "qs": [
+   "x-frauen-wm-alle-teilnehmer",
+   "x-afrika-cup-2019-teilnehmer",
+   "x-arabisch-amtssprache",
+   "x-afrika-wm-teilnehmer",
+   "x-cricket-wm-2023",
+   "sub-Southern Africa+elev>3000",
+   "sub-Southern Africa+area>1000000"
+  ],
+  "path": [
+   "USA",
+   "MDG",
+   "DZA",
+   "EGY",
+   "IND",
+   "LSO",
+   "ZAF"
+  ]
  }
 }
