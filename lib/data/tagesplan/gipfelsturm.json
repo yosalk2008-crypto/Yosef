@@ -838,5 +838,25 @@
    "LSO",
    "ZAF"
   ]
+ },
+ "2026-12-30": {
+  "qs": [
+   "x-europarat",
+   "x-nato",
+   "x-frauen-wm-2003-teilnehmer",
+   "kont-Europa+elev<1000",
+   "kont-Europa+nachbarn7",
+   "sub-Western Europe+nachbarn7",
+   "sub-Western Europe+top-age"
+  ],
+  "path": [
+   "AND",
+   "ALB",
+   "USA",
+   "BLR",
+   "AUT",
+   "FRA",
+   "DEU"
+  ]
  }
 }
