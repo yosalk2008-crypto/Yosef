@@ -858,5 +858,25 @@
    "FRA",
    "DEU"
   ]
+ },
+ "2026-12-31": {
+  "qs": [
+   "x-leichtathletik-wm-2023-medaille",
+   "x-handball-wm-frauen-2021",
+   "x-rugby-wm-2023",
+   "kont-Asien+coast>3000",
+   "sub-Eastern Asia+elev>3000",
+   "grenze-VNM",
+   "sub-Eastern Asia+grenze-AFG"
+  ],
+  "path": [
+   "USA",
+   "NOR",
+   "FRA",
+   "IND",
+   "JPN",
+   "KHM",
+   "CHN"
+  ]
  }
 }
