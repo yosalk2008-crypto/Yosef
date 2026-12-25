@@ -878,5 +878,25 @@
    "KHM",
    "CHN"
   ]
+ },
+ "2027-01-01": {
+  "qs": [
+   "x-esc-teilnehmer",
+   "elev<1000",
+   "x-grand-slam-damen-seit-2000",
+   "x-eu-beitritt-2004",
+   "kont-Europa+area<1e3",
+   "sub-Southern Europe+area<1e3",
+   "sub-Southern Europe+forest<10"
+  ],
+  "path": [
+   "ALB",
+   "ATG",
+   "USA",
+   "CYP",
+   "LIE",
+   "AND",
+   "MLT"
+  ]
  }
 }
