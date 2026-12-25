@@ -549,6 +549,16 @@ Q = [
 ("Alltag", "Als Erwachsener, der etwas zu vererben hat, ein Testament aufschreiben", "halal", "Der Prophet ﷺ sagte: Ein Muslim, der etwas zu vermachen hat, soll keine zwei Nächte verbringen, ohne dass sein Testament aufgeschrieben bei ihm liegt.", [], [2738], [1627], 2, "2026-12-24"),
 ("Gebet & Fasten", "Nach der Rückkehr von einer Reise zuerst in die Moschee gehen und zwei Rak'as beten", "halal", "Ka'b ibn Malik berichtete: Wenn der Prophet ﷺ von einer Reise zurückkam, ging er zuerst in die Moschee und betete dort zwei Rak'as, bevor er sich setzte.", [], [3088], [716], 2, "2026-12-24"),
 ("Gebet & Fasten", "Nach dem Morgengebet am Gebetsplatz sitzen bleiben, bis die Sonne aufgegangen ist", "halal", "Jabir ibn Samura berichtete: Der Prophet ﷺ blieb nach dem Morgengebet oft an dem Platz sitzen, an dem er gebetet hatte, bis die Sonne aufgegangen war. Wer das genauso macht, folgt seinem Beispiel.", [], [], [670], 3, "2026-12-24"),
+("Geld", "Ein Handy kaufen, von dem man weiß, dass es geklaut wurde", "haram", "Der Quran sagt: Helft einander zur Güte und Gottesfurcht, aber nicht zur Sünde und Übertretung. Wer bewusst Diebesgut kauft, unterstützt den Diebstahl, und das Handy gehört weiterhin dem eigentlichen Besitzer.", ["5:2"], [], [], 2, "2026-12-25"),
+("Alltag", "In einem Online-Turnier heimlich Cheats benutzen, um das Preisgeld zu gewinnen", "haram", "Der Prophet ﷺ sagte: Wer uns betrügt, gehört nicht zu uns. Mit Cheats täuscht man die anderen Spieler und nimmt ein Preisgeld, das man nicht ehrlich gewonnen hat.", [], [], [101], 1, "2026-12-25"),
+("Alltag", "Für eine Klassenarbeit fleißig lernen und Allah um mehr Wissen bitten", "halal", "Der Quran lehrt das Bittgebet: „Mein Herr, mehre mich an Wissen“ (Rabbi zidni ilma). Fleißig lernen und dabei um Allahs Hilfe bitten ist also etwas Gutes.", ["20:114"], [], [], 1, "2026-12-25"),
+("Essen", "Straußenfleisch essen", "halal", "Der Quran sagt: Erlaubt sind euch die guten Dinge. Der Prophet ﷺ verbot Raubtiere mit Reißzähnen und Vögel mit Raubkrallen; der Strauß gehört nicht dazu und ist deshalb erlaubt, wenn er halal geschlachtet wurde.", ["5:4"], [], [1934], 2, "2026-12-25"),
+("Essen", "Krabben (Taschenkrebse) essen", "kommt", "Der Quran erlaubt „das Wild des Meeres und seine Speise“, deshalb erlauben Malikiten und viele andere Gelehrte auch Krabben. Für die Hanafiten ist aus dem Meer aber nur Fisch erlaubt, und manche Schafiiten verbieten Krabben, weil sie auch an Land leben.", ["5:96"], [], [], 3, "2026-12-25"),
+("Essen", "Kefir trinken", "halal", "Der Prophet ﷺ sagte: Jedes Getränk, das berauscht, ist haram. Kefir entsteht durch Gärung und enthält nur winzige Spuren Alkohol, berauscht aber nicht; die meisten heutigen Gelehrten halten ihn deshalb für erlaubt.", [], [242], [2001], 3, "2026-12-25"),
+("Alltag", "Als Mann die Hose aus Hochmut lang über den Boden schleifen lassen", "haram", "Der Prophet ﷺ sagte: Allah schaut nicht auf den, der sein Gewand aus Hochmut hinter sich herschleifen lässt. Verboten ist hier vor allem der Hochmut, mit dem man sich über andere stellt.", [], [5783], [2085], 2, "2026-12-25"),
+("Alltag", "Auf dem Friedhof auf einem Grab sitzen", "haram", "Der Prophet ﷺ sagte: Setzt euch nicht auf die Gräber und betet nicht in ihre Richtung. Er sagte auch, es sei besser, auf glühender Kohle zu sitzen als auf einem Grab; die meisten Gelehrten halten es deshalb für verboten.", [], [], [971, 972], 3, "2026-12-25"),
+("Gebet & Fasten", "Im Gebet die Hände in die Hüften stemmen", "makruh", "Abu Huraira berichtete, dass der Prophet ﷺ verbot, beim Beten die Hand in die Hüfte zu stemmen. Die Gelehrten halten das für unerwünscht, das Gebet bleibt aber gültig.", [], [1220], [545], 3, "2026-12-25"),
+("Gebet & Fasten", "Zum Gebet in der Moschee saubere, schöne Kleidung anziehen", "halal", "Der Quran sagt: Ihr Kinder Adams, legt bei jeder Gebetsstätte euren Schmuck an. Ibn Kathir erklärt dazu, dass es empfohlen ist, sich zum Gebet schön zu kleiden, besonders am Freitag und an den Festtagen.", ["7:31"], [], [], 1, "2026-12-25"),
 ]
 # keyword checks for each cited hadith (lower-case regex against the English text)
 # Schwierigkeit (1 leicht, 2 mittel, 3 schwer) und Datum der Tagesfragen je Frage.
@@ -735,6 +745,8 @@ CHK["B"].update({6477:"without thinking", 1393:"abuse the dead", 2259:"door is n
 CHK["M"].update({1373:"youngest", 2988:"east and the west", 2202:"place your hand", 556:"distracted", 852:"time on friday"})
 CHK["B"].update({5169:"hais", 2449:"oppressed", 5243:"at night", 2738:"will", 3088:"two rak"})
 CHK["M"].update({1365:"hais", 2042:"bless them", 102:"deceives", 91:"disdaining the truth", 1928:"by night", 1627:"will written", 716:"two rak", 670:"sun rose|sun had risen"})
+CHK["B"].update({5783:"drags his garment", 1220:"hips"})
+CHK["M"].update({101:"dishonestly", 2085:"trails his garment", 971:"sit on a grave", 972:"sit on the graves|sit on them", 545:"waist"})
 idx = json.load(open("/home/claude/data/hadith/idx.json"))
 TXT = {"B": dict(idx["B"]), "M": dict(idx["M"])}
 bad = 0
