@@ -898,5 +898,25 @@
    "AND",
    "MLT"
   ]
+ },
+ "2027-01-02": {
+  "qs": [
+   "x-europa-wm-teilnehmer",
+   "x-lillehammer-1994-medaille",
+   "x-wm-1986-teilnehmer",
+   "x-grand-slam-herren-seit-2000",
+   "kont-Europa+forest>50",
+   "sub-Eastern Europe+grenze-RUS",
+   "sub-Eastern Europe+nachbarn7"
+  ],
+  "path": [
+   "BEL",
+   "NOR",
+   "ITA",
+   "USA",
+   "EST",
+   "BLR",
+   "RUS"
+  ]
  }
 }
