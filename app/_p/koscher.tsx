@@ -12,8 +12,8 @@ export const meta = (lang: Lang): Metadata => {
   return {
     title: t("Ist das koscher?", "Is it kosher?"),
     description: t(
-      "Shrimps, Giraffe, Lichtschalter am Schabbat: Rate, was im Judentum erlaubt ist – über 530 Fragen mit Erklärungen.",
-      "Shrimp, giraffe, light switches on Shabbat: guess what Judaism allows – over 530 questions with explanations."
+      "Shrimps, Giraffe, Lichtschalter am Schabbat: Rate, was im Judentum erlaubt ist – über 540 Fragen mit Erklärungen.",
+      "Shrimp, giraffe, light switches on Shabbat: guess what Judaism allows – over 540 questions with explanations."
     ),
   };
 };

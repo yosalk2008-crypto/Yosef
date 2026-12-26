@@ -559,6 +559,16 @@ Q = [
 ("Alltag", "Auf dem Friedhof auf einem Grab sitzen", "haram", "Der Prophet ﷺ sagte: Setzt euch nicht auf die Gräber und betet nicht in ihre Richtung. Er sagte auch, es sei besser, auf glühender Kohle zu sitzen als auf einem Grab; die meisten Gelehrten halten es deshalb für verboten.", [], [], [971, 972], 3, "2026-12-25"),
 ("Gebet & Fasten", "Im Gebet die Hände in die Hüften stemmen", "makruh", "Abu Huraira berichtete, dass der Prophet ﷺ verbot, beim Beten die Hand in die Hüfte zu stemmen. Die Gelehrten halten das für unerwünscht, das Gebet bleibt aber gültig.", [], [1220], [545], 3, "2026-12-25"),
 ("Gebet & Fasten", "Zum Gebet in der Moschee saubere, schöne Kleidung anziehen", "halal", "Der Quran sagt: Ihr Kinder Adams, legt bei jeder Gebetsstätte euren Schmuck an. Ibn Kathir erklärt dazu, dass es empfohlen ist, sich zum Gebet schön zu kleiden, besonders am Freitag und an den Festtagen.", ["7:31"], [], [], 1, "2026-12-25"),
+('Miteinander', "Dem besten Freund in einem Streit helfen, obwohl er im Unrecht ist", 'haram', "Der Quran sagt: Helft einander nicht zur Sünde und Übertretung. Der Prophet ﷺ sagte: Hilf deinem Bruder, ob er Unrecht tut oder ihm Unrecht getan wird; wer Unrecht tut, dem hilft man, indem man ihn davon abhält.", ["5:2"], [2444], [], 2, "2026-12-26"),
+('Geld', "Einem Freund, der knapp bei Kasse ist, die geliehenen 20 Euro ganz erlassen", 'halal', "Der Prophet ﷺ erzählte von einem Händler, der zu seinen Leuten sagte: Erlasst es dem, der nicht zahlen kann, damit Allah uns vergibt. Und Allah vergab ihm. Schulden zu erlassen ist also eine große gute Tat.", [], [2078], [1562], 1, "2026-12-26"),
+('Alltag', "Sich beim Zocken den Spielernamen „König der Könige“ geben", 'haram', "Der Prophet ﷺ sagte: Der schlimmste Name bei Allah am Tag der Auferstehung ist der eines Mannes, der sich „König der Könige“ nennt. Dieser Titel steht nur Allah zu, deshalb halten die Gelehrten ihn für verboten.", [], [6205], [2143], 3, "2026-12-26"),
+('Essen', "Oliven essen", 'halal', "Der Quran nennt den Ölbaum unter den Pflanzen, die Allah wachsen lässt, und sagt: Esst von ihren Früchten, wenn sie Früchte tragen. Oliven sind also erlaubt.", ["6:141"], [], [], 1, "2026-12-26"),
+('Essen', "Giraffenfleisch essen, wenn die Giraffe halal geschlachtet wurde", 'halal', "Der Prophet ﷺ verbot Raubtiere mit Reißzähnen und Vögel mit Raubkrallen. Die Giraffe ist ein Pflanzenfresser und gehört nicht dazu; die meisten Gelehrten halten ihr Fleisch deshalb für erlaubt.", ["6:145"], [], [1934], 2, "2026-12-26"),
+('Essen', "Fleisch essen, in dessen Adern nach dem Schlachten noch etwas Blut zurückgeblieben ist", 'halal', "Der Quran verbietet „ausgeflossenes Blut“. Das wenige Blut, das nach einer richtigen Schlachtung noch im Fleisch und in den Adern bleibt, ist nach den Gelehrten erlaubt.", ["6:145"], [], [], 3, "2026-12-26"),
+('Miteinander', "Einem sterbenden Angehörigen leise „La ilaha illallah“ vorsprechen", 'halal', "Der Prophet ﷺ sagte: Sprecht euren Sterbenden „La ilaha illallah“ vor. Man sagt es sanft und ohne zu drängen, damit der Sterbende es mitsprechen kann.", [], [], [916], 3, "2026-12-26"),
+('Alltag', "Nach dreimaligem Klingeln ohne Antwort wieder gehen, statt weiter Sturm zu klingeln", 'halal', "Der Quran sagt: Wenn euch gesagt wird „Kehrt um“, dann kehrt um. Abu Musa berichtete, dass der Prophet ﷺ lehrte: Wer dreimal um Erlaubnis bittet und sie nicht bekommt, soll wieder gehen.", ["24:28"], [6245], [], 2, "2026-12-26"),
+('Gebet & Fasten', "Nach dem Gebetsruf (Adhan) das Dua „Allahumma Rabba hadhihi-d-da'wati-t-tamma …“ sprechen", 'halal', "Der Prophet ﷺ sagte: Wer nach dem Adhan dieses Dua spricht und für ihn um die Wasila bittet, dem wird am Tag der Auferstehung seine Fürsprache zuteil.", [], [614], [], 2, "2026-12-26"),
+('Gebet & Fasten', "Verpasste Ramadan-Tage erst kurz vor dem nächsten Ramadan im Monat Schaban nachholen", 'halal', "Der Quran erlaubt, verpasste Fastentage an anderen Tagen nachzuholen. Aischa berichtete, dass sie manche Ramadan-Tage erst im Schaban nachholen konnte; das ist also erlaubt, solange man es vor dem nächsten Ramadan schafft.", ["2:184"], [1950], [1146], 3, "2026-12-26"),
 ]
 # keyword checks for each cited hadith (lower-case regex against the English text)
 # Schwierigkeit (1 leicht, 2 mittel, 3 schwer) und Datum der Tagesfragen je Frage.
@@ -747,6 +757,8 @@ CHK["B"].update({5169:"hais", 2449:"oppressed", 5243:"at night", 2738:"will", 30
 CHK["M"].update({1365:"hais", 2042:"bless them", 102:"deceives", 91:"disdaining the truth", 1928:"by night", 1627:"will written", 716:"two rak", 670:"sun rose|sun had risen"})
 CHK["B"].update({5783:"drags his garment", 1220:"hips"})
 CHK["M"].update({101:"dishonestly", 2085:"trails his garment", 971:"sit on a grave", 972:"sit on the graves|sit on them", 545:"waist"})
+CHK["B"].update({6205:"king of kings", 614:"adhan", 1950:"sha.ban", 2078:"forgive him"})
+CHK["M"].update({2143:"king of kings", 916:"no god but allah", 1146:"sha.ban", 1562:"leniency"})
 idx = json.load(open("/home/claude/data/hadith/idx.json"))
 TXT = {"B": dict(idx["B"]), "M": dict(idx["M"])}
 bad = 0
