@@ -918,5 +918,25 @@
    "BLR",
    "RUS"
   ]
+ },
+ "2027-01-03": {
+  "qs": [
+   "x-leichtathletik-wm-2019-medaille",
+   "x-nagano-1998-medaille",
+   "x-handball-wm-2017-teilnehmer",
+   "x-em-1996-teilnehmer",
+   "x-frauen-wm-1995-teilnehmer",
+   "kont-Ozeanien+gdppc>30000",
+   "kont-Ozeanien+top-area"
+  ],
+  "path": [
+   "USA",
+   "NOR",
+   "FRA",
+   "GBR",
+   "DEU",
+   "NZL",
+   "AUS"
+  ]
  }
 }
