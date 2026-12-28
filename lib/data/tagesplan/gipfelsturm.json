@@ -938,5 +938,25 @@
    "NZL",
    "AUS"
   ]
+ },
+ "2027-01-04": {
+  "qs": [
+   "x-sydney-2000-gold",
+   "x-leichtathletik-wm-2017-medaille",
+   "x-salt-lake-2002-medaille",
+   "x-em-2008-teilnehmer",
+   "sub-Southern Europe+top-life",
+   "sub-Southern Europe+top-gdp",
+   "sub-Southern Europe+pop>50000000"
+  ],
+  "path": [
+   "RUS",
+   "USA",
+   "NOR",
+   "CHE",
+   "AND",
+   "ESP",
+   "ITA"
+  ]
  }
 }
