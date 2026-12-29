@@ -958,5 +958,25 @@
    "ESP",
    "ITA"
   ]
+ },
+ "2027-01-05": {
+  "qs": [
+   "x-peking-2008-gold",
+   "x-basketball-wm-2006-teilnehmer",
+   "x-wm-1990-teilnehmer",
+   "sub-Western Asia+urban>80",
+   "sub-Western Asia+pop>30000000",
+   "sub-Western Asia+nachbarn5",
+   "sub-Western Asia+pop>50000000"
+  ],
+  "path": [
+   "CHN",
+   "ARG",
+   "ITA",
+   "BHR",
+   "IRQ",
+   "AZE",
+   "TUR"
+  ]
  }
 }
