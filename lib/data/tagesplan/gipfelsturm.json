@@ -978,5 +978,25 @@
    "AZE",
    "TUR"
   ]
+ },
+ "2027-01-06": {
+  "qs": [
+   "x-leichtathletik-wm-2011-medaille",
+   "x-leichtathletik-wm-2013-medaille",
+   "x-basketball-wm-2010",
+   "kont-Asien+insel",
+   "kont-Asien+age>40",
+   "sub-Eastern Asia+top-rail",
+   "sub-Eastern Asia+pop>200000000"
+  ],
+  "path": [
+   "KEN",
+   "USA",
+   "TUR",
+   "BHR",
+   "KOR",
+   "JPN",
+   "CHN"
+  ]
  }
 }
