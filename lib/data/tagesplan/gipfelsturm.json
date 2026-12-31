@@ -998,5 +998,25 @@
    "JPN",
    "CHN"
   ]
+ },
+ "2027-01-07": {
+  "qs": [
+   "x-leichtathletik-wm-2015-medaille",
+   "x-volleyball-wm-2022-maenner",
+   "x-eishockey-wm-2019",
+   "sub-Western Africa",
+   "pop>200000000",
+   "kont-Nordamerika+top-airports",
+   "kont-Nordamerika+top-pop"
+  ],
+  "path": [
+   "KEN",
+   "ITA",
+   "FIN",
+   "BEN",
+   "BRA",
+   "CAN",
+   "USA"
+  ]
  }
 }
