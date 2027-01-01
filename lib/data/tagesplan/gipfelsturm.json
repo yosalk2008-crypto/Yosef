@@ -1018,5 +1018,25 @@
    "CAN",
    "USA"
   ]
+ },
+ "2027-01-08": {
+  "qs": [
+   "x-vorwahl-plus9",
+   "birth>30",
+   "x-wm-1978-teilnehmer",
+   "sub-Southern Asia+pop>20000000",
+   "sub-Southern Asia+elev>3000",
+   "sub-Southern Asia+nachbarn5",
+   "sub-Southern Asia+top-birth"
+  ],
+  "path": [
+   "TUR",
+   "AGO",
+   "ARG",
+   "BGD",
+   "BTN",
+   "IND",
+   "AFG"
+  ]
  }
 }
