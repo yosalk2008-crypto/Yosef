@@ -1038,5 +1038,25 @@
    "IND",
    "AFG"
   ]
+ },
+ "2027-01-09": {
+  "qs": [
+   "x-athen-2004-gold",
+   "x-leichtathletik-wm-2005-medaille",
+   "kont-Afrika+life<65",
+   "x-frauen-wm-1999-teilnehmer",
+   "kont-Asien+area>1000000",
+   "sub-Eastern Asia+area>1000000",
+   "sub-Eastern Asia+top-tour"
+  ],
+  "path": [
+   "USA",
+   "RUS",
+   "AGO",
+   "NGA",
+   "IND",
+   "MNG",
+   "CHN"
+  ]
  }
 }
